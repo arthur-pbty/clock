@@ -1,0 +1,12 @@
+{
+  "site_url": "https://clock.arthurp.fr",
+  "card": {
+    "kicker": "CLOCK  /  L'HEURE, EN GRAND",
+    "badge": "HORLOGE  +  CHRONO  +  MINUTEUR",
+    "d1": "Une horloge plein écran",
+    "d2": "et tous les outils du temps",
+    "foot": "HORLOGE  •  CHRONO  •  MINUTEUR  •  RÉVEIL  •  POMODORO",
+    "code1": "$ date +%H:%M:%S",
+    "code2": "rust / js / sans suivi"
+  }
+}
