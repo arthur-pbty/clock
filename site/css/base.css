@@ -1,6 +1,7 @@
 /* Mise en page commune : style « feuille » du portfolio. */
 :root{--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--display:'Space Grotesk','Arial Narrow',Arial,sans-serif;--size:1}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;transition:background .4s,color .4s}
 button,input,select{font:inherit;color:inherit}

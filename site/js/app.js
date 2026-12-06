@@ -7,6 +7,7 @@ import * as wake from './wakelock.js';
 import * as sound from './sound.js';
 import { TOOLS } from './tools.js';
 import { zonePicker } from './zones.js';
+import { restTitle } from './ui.js';
 
 const $ = (sel) => document.querySelector(sel);
 const TABS = ['horloge', 'chrono', 'minuteur', 'reveil', 'pomodoro', 'monde'];
@@ -49,8 +50,8 @@ function showTab(tab = currentTab()) {
   for (const link of document.querySelectorAll('[data-tab-link]')) {
     if (link.dataset.tabLink === tab) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   }
+  restTitle();
   tools.get(tab)?.onShow?.();
-  if (tab === 'horloge') document.title = "Clock — l'heure, en grand";
 }
 
 /* ---------- Horloge et ligne d'infos ---------- */
