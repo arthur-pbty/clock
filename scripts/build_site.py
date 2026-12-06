@@ -33,7 +33,7 @@ except ImportError:
 
 CONFIG = ROOT / 'site-settings.json'
 SETTINGS = json.loads(CONFIG.read_text(encoding='utf-8'))
-BASE_URL = os.environ.get('SITE_URL', SETTINGS['site_url']).strip().rstrip('/')
+BASE_URL = (os.environ.get('SITE_URL') or SETTINGS['site_url']).strip().rstrip('/')
 url_parts = urlparse(BASE_URL)
 if url_parts.scheme != 'https' or not url_parts.netloc or url_parts.path not in ('', '/') or url_parts.query or url_parts.fragment:
     raise SystemExit('SITE_URL doit être une URL HTTPS absolue, ex. https://arthurp.fr')
