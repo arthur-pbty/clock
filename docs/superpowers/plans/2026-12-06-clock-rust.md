@@ -68,7 +68,7 @@ Suppressions dans le dépôt : tout le code Next.js (`src/app`, `src/components`
 
 ---
 
-### Tâche 1 : Branche `nextjs`, squelette Rust et build
+### Task 1: Branche `nextjs`, squelette Rust et build
 
 **Fichiers :**
 - Créer : `Cargo.toml`, `src/main.rs`, `scripts/build_site.py`, `requirements-build.txt`, `site-settings.json`, `Dockerfile`, `compose.yaml`, `.dockerignore`, `.gitignore`, `site/index.html` (provisoire), `site/errors/*.html`, `site/css/error.css`
@@ -101,7 +101,7 @@ Suppressions dans le dépôt : tout le code Next.js (`src/app`, `src/components`
 - [ ] **Étape 6 : vérifier** — `cargo test` → tous PASS ; `docker compose build` réussit.
 - [ ] **Étape 7 : commit** — `git commit -m "Squelette Rust de clock (modèle hub), suppression de Next.js"`
 
-### Tâche 2 : Réglages, mise en page et thèmes
+### Task 2: Réglages, mise en page et thèmes
 
 **Fichiers :**
 - Créer : `site/js/settings.js`, `site/css/base.css`, `site/css/themes.css`, `site/fonts/*.woff2`, `tests/js/settings.test.mjs`
@@ -130,7 +130,7 @@ Suppressions dans le dépôt : tout le code Next.js (`src/app`, `src/components`
 - [ ] **Étape 4 :** `node --test tests/js/` → PASS.
 - [ ] **Étape 5 : commit** — `"Réglages, mise en page et thèmes"`
 
-### Tâche 3 : Calculs sur le temps (purs, testés)
+### Task 3: Calculs sur le temps (purs, testés)
 
 **Fichiers :**
 - Créer : `site/js/time.js`, `site/js/words.js`, `site/js/sun.js`, `tests/js/time.test.mjs`, `tests/js/words.test.mjs`, `tests/js/sun.test.mjs`
@@ -166,7 +166,7 @@ Suppressions dans le dépôt : tout le code Next.js (`src/app`, `src/components`
 - [ ] **Étape 4 :** `node --test tests/js/` → PASS.
 - [ ] **Étape 5 : commit** — `"Calculs sur le temps : heure par fuseau, semaine, progression, binaire, mots, soleil"`
 
-### Tâche 4 : Écran principal et les 6 horloges
+### Task 4: Écran principal et les 6 horloges
 
 **Fichiers :**
 - Créer : `site/js/app.js`, `site/js/faces.js`, `site/js/wakelock.js`, `site/css/faces.css`
@@ -201,7 +201,7 @@ Suppressions dans le dépôt : tout le code Next.js (`src/app`, `src/components`
 - [ ] **Étape 5 :** `cargo test && node --test tests/js/` → PASS.
 - [ ] **Étape 6 : commit** — `"Écran principal : six horloges, réglages, masquage auto, plein écran, raccourcis"`
 
-### Tâche 5 : Son, chrono et minuteur
+### Task 5: Son, chrono et minuteur
 
 **Fichiers :**
 - Créer : `site/js/sound.js`, `site/js/chrono.js`, `site/js/timer.js`, `site/css/tools.css`
@@ -228,7 +228,7 @@ Suppressions dans le dépôt : tout le code Next.js (`src/app`, `src/components`
 - [ ] **Étape 4 :** `node --test tests/js/` → PASS (les tests `elapsed` et `remaining` de la tâche 3 couvrent le calcul).
 - [ ] **Étape 5 : commit** — `"Chrono avec tours, minuteur, sons Web Audio"`
 
-### Tâche 6 : Réveils et pomodoro
+### Task 6: Réveils et pomodoro
 
 **Fichiers :**
 - Créer : `site/js/alarm.js`, `site/js/pomodoro.js`, `tests/js/pomodoro.test.mjs`
@@ -254,7 +254,7 @@ Suppressions dans le dépôt : tout le code Next.js (`src/app`, `src/components`
   - pomodoro réglé à 1/1/2 min, every 2 : les phases s'enchaînent dans l'ordre.
 - [ ] **Étape 6 : commit** — `"Réveils et pomodoro"`
 
-### Tâche 7 : Horloges du monde
+### Task 7: Horloges du monde
 
 **Fichiers :**
 - Créer : `site/js/world.js`
@@ -269,7 +269,7 @@ Suppressions dans le dépôt : tout le code Next.js (`src/app`, `src/components`
 - [ ] **Étape 2 : vérification** — ajouter `Asia/Kolkata` : l'écart affiché est `+4 h 30` en décembre.
 - [ ] **Étape 3 : commit** — `"Horloges du monde"`
 
-### Tâche 8 : Appli installable, hors connexion, pages légales
+### Task 8: Appli installable, hors connexion, pages légales
 
 **Fichiers :**
 - Créer : `site/manifest.webmanifest`, `site/sw.js`, `site/icons/*`, `site/mentions-legales.html`, `site/confidentialite.html`, `site/css/legal.css`, `README.md`
@@ -293,7 +293,7 @@ Suppressions dans le dépôt : tout le code Next.js (`src/app`, `src/components`
 - [ ] **Étape 5 : `README.md`** — ce que c'est, `python3 scripts/build_site.py && cargo run`, les tests, `docker compose up -d --build`.
 - [ ] **Étape 6 : commit** — `"Appli installable, hors connexion, pages légales, README"`
 
-### Tâche 9 : Mise en ligne et notes du homelab
+### Task 9: Mise en ligne et notes du homelab
 
 **Fichiers :**
 - Modifier : `~/Documents/obsidian/homelab/homelab/programme/clock.md`, et `programme/homepage/services.yaml` si la description change
