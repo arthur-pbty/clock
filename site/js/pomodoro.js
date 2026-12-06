@@ -19,7 +19,7 @@ function render(now = Date.now()) {
   const left = remaining(st, now);
   setText(display, formatDuration(Math.ceil(left / 1000) * 1000));
   setText(phaseLabel, LABELS[st.phase]);
-  setText(cycleLabel, `Cycle ${st.cycle} · pause longue tous les ${cfg().every}`);
+  setText(cycleLabel, `Cycle ${st.cycle} · ${((st.cycle - 1) % cfg().every) + 1} sur ${cfg().every}`);
   arc.style.strokeDashoffset = String(CIRC * (left / st.duration));
   document.body.dataset.pomodoro = st.phase;
   if (st.running) document.title = `${st.phase === 'travail' ? '🍅' : '☕'} ${formatDuration(Math.ceil(left / 1000) * 1000)} — Clock`;

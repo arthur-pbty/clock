@@ -1,67 +1,40 @@
 # Clock
 
-Horloge en ligne construite avec Next.js, React et TypeScript.
+L'heure, en grand : une horloge plein écran et les outils du temps, au style du portfolio d'Arthur Puechberty.
+En ligne sur <https://clock.arthurp.fr>.
 
-## Site public
+- **Horloge** : 6 cadrans (numérique, aiguilles, volets, en mots, barres, binaire), 11 thèmes, date, semaine, lever et coucher du soleil.
+- **Chrono** avec tours (meilleur et pire tour en couleur).
+- **Minuteur** avec préréglages ; la sonnerie est planifiée à l'avance et sonne même onglet en arrière-plan.
+- **Réveils** (une fois ou certains jours, rappel 9 min) — seulement si la page reste ouverte.
+- **Pomodoro** avec cycles, pauses longues et cloche entre les phases.
+- **Horloges du monde** : villes réordonnables, écart avec l'heure locale, jour/nuit.
+- Plein écran, écran maintenu allumé, masquage de l'interface après 3 s, raccourcis clavier (`?`), appli installable qui marche hors connexion.
 
-https://clock.arthurp.fr
+Aucun cookie, aucun suivi, aucune ressource tierce : réglages dans le navigateur, polices servies par le site.
 
-## Lancer en local
+## Fonctionnement
 
-Prerequis:
+- `site/` : les sources (HTML, CSS, modules JavaScript natifs, sans framework).
+- `scripts/build_site.py` : minifie, versionne les fichiers (`/assets/…-<hash>`), dessine les icônes et l'image d'aperçu, précompresse en gzip et brotli dans `dist/`.
+- `src/main.rs` : serveur Axum qui embarque `dist/` dans le binaire et ajoute les en-têtes de sécurité (CSP stricte, etc.).
 
-- Node.js 22+
-- npm
-
-Commandes:
-
-```bash
-npm install
-npm run dev
-```
-
-## Build production local
-
-```bash
-npm run build
-npm start
-```
-
-## Docker
-
-Mode developpement:
+## Développer
 
 ```bash
-docker compose --profile dev up --build
+python3 -m venv .venv && .venv/bin/pip install -r requirements-build.txt
+.venv/bin/python scripts/build_site.py && cargo run   # http://127.0.0.1:8080
 ```
 
-Mode production:
+## Tests
 
 ```bash
-docker compose --profile prod up --build -d
+node --test tests/js/   # logique de temps, réglages, pomodoro, fuseaux
+cargo test              # serveur : en-têtes, cache, pages d'erreur
 ```
 
-Services compose:
+## Déployer
 
-- `clock-dev`: serveur dev sur `http://localhost:3000`
-- `clock-prod`: serveur prod sur `http://localhost:3007`
-
-Variables `.env` utilisees:
-
-- `SITE_URL`
-- `CONTACT_URL`
-- `CONTACT_EMAIL`
-- `NODE_ENV`
-- `PORT`
-- `HOSTNAME`
-- `TZ`
-- `NEXT_TELEMETRY_DISABLED`
-
-## Pages legales
-
-- `/mentions-legales`
-- `/politique-confidentialite`
-
-## Licence
-
-Tous droits reserves - © 2026 Arthur P.
+```bash
+docker compose up -d --build   # port 8084, conteneur en lecture seule
+```

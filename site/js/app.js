@@ -264,7 +264,7 @@ function start() {
   $('#sound-banner').addEventListener('click', () => sound.unlock());
   addEventListener('keydown', onKey);
 
-  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
   }
   requestAnimationFrame(frame);
