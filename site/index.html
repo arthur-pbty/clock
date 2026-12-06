@@ -2,9 +2,156 @@
 <html lang="fr" data-theme="portfolio">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Clock — Arthur Puechberty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#2447d8"/>
+<meta name="description" content="Une horloge plein écran au style éditorial, avec chrono, minuteur, réveils, pomodoro et horloges du monde. Sans suivi, utilisable hors connexion."/>
+<title>Clock — l'heure, en grand</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+<link rel="apple-touch-icon" href="/icons/icon-192.png"/>
+<link rel="manifest" href="/manifest.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin=""/>
 <link rel="stylesheet" href="__CSS_BASE__"/>
+<link rel="stylesheet" href="__CSS_THEMES__"/>
+<link rel="stylesheet" href="__CSS_FACES__"/>
+<link rel="stylesheet" href="__CSS_TOOLS__"/>
+<link rel="canonical" href="__CANONICAL_URL__"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="fr_FR"/>
+<meta property="og:title" content="Clock — l'heure, en grand"/>
+<meta property="og:description" content="Horloge plein écran, chrono, minuteur, réveils, pomodoro et horloges du monde."/>
+<meta property="og:url" content="__CANONICAL_URL__"/>
+<meta property="og:image" content="__OG_IMAGE_URL__"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="module" src="__JS_DIR__/app.js"></script>
 </head>
-<body><main id="contenu">Clock</main></body>
+<body data-tab="horloge" data-face="numerique">
+<a class="skip-link" href="#scene">Aller à l'horloge</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#horloge">Clock<b>.</b></a>
+  <nav class="tabs" aria-label="Outils">
+    <a href="#horloge" data-tab-link="horloge">Horloge</a>
+    <a href="#chrono" data-tab-link="chrono">Chrono</a>
+    <a href="#minuteur" data-tab-link="minuteur">Minuteur</a>
+    <a href="#reveil" data-tab-link="reveil">Réveil</a>
+    <a href="#pomodoro" data-tab-link="pomodoro">Pomodoro</a>
+    <a href="#monde" data-tab-link="monde">Monde</a>
+  </nav>
+  <div class="actions">
+    <button class="icon-btn" type="button" id="btn-wake" aria-pressed="false" title="Garder l'écran allumé" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+      <span class="sr-only">Garder l'écran allumé</span>
+    </button>
+    <button class="icon-btn" type="button" id="btn-full" title="Plein écran (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <span class="sr-only">Plein écran</span>
+    </button>
+    <button class="icon-btn" type="button" id="btn-settings" title="Réglages">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      <span class="sr-only">Réglages</span>
+    </button>
+  </div>
+</header>
+
+<main class="stage" id="scene" tabindex="-1">
+  <section class="panel" data-tab-panel="horloge" aria-label="Horloge">
+    <div class="face-host" id="face"></div>
+    <p class="clock-date" id="clock-date"></p>
+  </section>
+  <section class="panel" data-tab-panel="chrono" aria-labelledby="t-chrono">
+    <div class="panel-title"><span class="index">02</span><h1 class="kicker" id="t-chrono">Chrono</h1></div>
+    <div class="tool" id="tool-chrono"></div>
+  </section>
+  <section class="panel" data-tab-panel="minuteur" aria-labelledby="t-minuteur">
+    <div class="panel-title"><span class="index">03</span><h1 class="kicker" id="t-minuteur">Minuteur</h1></div>
+    <div class="tool" id="tool-minuteur"></div>
+  </section>
+  <section class="panel" data-tab-panel="reveil" aria-labelledby="t-reveil">
+    <div class="panel-title"><span class="index">04</span><h1 class="kicker" id="t-reveil">Réveils</h1></div>
+    <div class="tool" id="tool-reveil"></div>
+  </section>
+  <section class="panel" data-tab-panel="pomodoro" aria-labelledby="t-pomodoro">
+    <div class="panel-title"><span class="index">05</span><h1 class="kicker" id="t-pomodoro">Pomodoro</h1></div>
+    <div class="tool" id="tool-pomodoro"></div>
+  </section>
+  <section class="panel" data-tab-panel="monde" aria-labelledby="t-monde">
+    <div class="panel-title"><span class="index">06</span><h1 class="kicker" id="t-monde">Horloges du monde</h1></div>
+    <div class="tool" id="tool-monde"></div>
+  </section>
+</main>
+
+<footer class="infobar" id="infobar">
+  <div class="group" id="info-left"></div>
+  <div class="group optional" id="info-right"><span id="info-zone"></span></div>
+</footer>
+
+<p class="sr-only" id="live" aria-live="polite"></p>
+<button class="banner" type="button" id="sound-banner" hidden>🔈 Touchez pour activer le son</button>
+
+<div class="ringing" id="ringing" role="alertdialog" aria-labelledby="ringing-title" aria-describedby="ringing-label" hidden>
+  <p class="kicker" id="ringing-kind">Réveil</p>
+  <h2 id="ringing-title">07:00</h2>
+  <p id="ringing-label"></p>
+  <div class="row">
+    <button class="btn" type="button" id="ringing-snooze">Rappel dans 9 min</button>
+    <button class="btn" type="button" id="ringing-stop">Arrêter</button>
+  </div>
+</div>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form class="sheet" method="dialog" id="settings-form">
+    <div class="sheet-head"><h2 id="settings-title">Réglages</h2><button class="icon-btn" value="close" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Fermer</span></button></div>
+    <fieldset class="field"><legend>Thème</legend><div class="choices" id="set-theme"></div></fieldset>
+    <fieldset class="field"><legend>Horloge</legend><div class="choices" id="set-face"></div></fieldset>
+    <fieldset class="field"><legend>Affichage</legend>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="set-hour12"/> Format 12 h (AM/PM)</label>
+        <label class="switch"><input type="checkbox" id="set-seconds"/> Secondes</label>
+        <label class="switch"><input type="checkbox" id="set-sound"/> Son</label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="set-size">Taille des chiffres</label><input type="range" id="set-size" min="0.6" max="1.6" step="0.05"/></div>
+    <div class="field"><label for="set-zone">Fuseau horaire</label>
+      <div class="row"><input class="input" id="set-zone" type="search" placeholder="Rechercher une ville ou un fuseau…" autocomplete="off"/><button class="btn" type="button" id="set-zone-local">Fuseau de l'appareil</button></div>
+      <div class="zone-list" id="set-zone-list" role="listbox" aria-label="Fuseaux horaires"></div>
+      <p class="hint" id="set-zone-current"></p>
+    </div>
+    <div class="field"><label for="set-location">Lever et coucher du soleil</label>
+      <div class="row"><button class="btn" type="button" id="set-location">Utiliser ma position</button><button class="btn" type="button" id="set-location-clear">Oublier ma position</button></div>
+      <p class="hint" id="set-location-state">La position reste dans ce navigateur, arrondie à 10 km, et n'est jamais envoyée.</p>
+    </div>
+    <div class="sheet-foot"><button class="btn" type="button" id="btn-help">Raccourcis clavier</button><span><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="https://arthurp.fr">arthurp.fr</a></span></div>
+  </form>
+</dialog>
+
+<dialog id="help" aria-labelledby="help-title">
+  <form class="sheet" method="dialog">
+    <div class="sheet-head"><h2 id="help-title">Raccourcis</h2><button class="icon-btn" value="close" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Fermer</span></button></div>
+    <dl class="keys">
+      <dt><kbd>F</kbd></dt><dd>Plein écran</dd>
+      <dt><kbd>Espace</kbd></dt><dd>Lancer ou arrêter l'outil affiché</dd>
+      <dt><kbd>L</kbd></dt><dd>Nouveau tour (chrono)</dd>
+      <dt><kbd>R</kbd></dt><dd>Remettre à zéro</dd>
+      <dt><kbd>T</kbd></dt><dd>Thème suivant</dd>
+      <dt><kbd>C</kbd></dt><dd>Type d'horloge suivant</dd>
+      <dt><kbd>1</kbd>–<kbd>6</kbd></dt><dd>Horloge, chrono, minuteur, réveil, pomodoro, monde</dd>
+      <dt><kbd>S</kbd></dt><dd>Réglages</dd>
+      <dt><kbd>?</kbd></dt><dd>Cette aide</dd>
+    </dl>
+  </form>
+</dialog>
+
+<dialog id="ios-help" aria-labelledby="ios-title">
+  <form class="sheet" method="dialog">
+    <div class="sheet-head"><h2 id="ios-title">Plein écran</h2><button class="icon-btn" value="close" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Fermer</span></button></div>
+    <p>Safari sur iPhone ne permet pas de mettre une page en plein écran. Ajoutez Clock à l'écran d'accueil : il s'ouvrira ensuite sans barre d'adresse, comme une appli.</p>
+    <p class="kicker">Partager → Sur l'écran d'accueil</p>
+  </form>
+</dialog>
+</body>
 </html>

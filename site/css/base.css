@@ -1,1 +1,116 @@
-body{margin:0}
+/* Mise en page commune : style « feuille » du portfolio. */
+:root{--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--display:'Space Grotesk','Arial Narrow',Arial,sans-serif;--size:1}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;transition:background .4s,color .4s}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+::selection{background:var(--accent-2);color:var(--bg)}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
+.skip-link{position:fixed;z-index:999;top:8px;left:8px;transform:translateY(-160%);background:var(--bg);border:3px solid var(--accent);padding:10px 16px;font-weight:700;text-decoration:none}
+.skip-link:focus{transform:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kicker{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.18em}
+
+/* Barre bleue de la feuille, en haut à droite */
+body::before{content:'';position:fixed;right:0;top:0;width:20%;height:7px;background:var(--accent);z-index:90}
+
+/* Barre du haut */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:80;height:63px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 clamp(16px,4vw,56px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);transition:opacity .35s,transform .35s}
+.brand{font:700 18px var(--display);text-transform:uppercase;letter-spacing:-.045em;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--accent)}
+.tabs{display:flex;gap:clamp(8px,1.8vw,26px);overflow-x:auto;scrollbar-width:none}
+.tabs a{font:500 12px var(--mono);text-decoration:none;text-transform:uppercase;letter-spacing:.08em;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap;opacity:.72}
+.tabs a:hover{opacity:1}
+.tabs a[aria-current="page"]{opacity:1;border-bottom-color:var(--accent);color:var(--accent)}
+.actions{display:flex;gap:6px}
+.icon-btn{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);background:transparent;border-radius:0;cursor:pointer}
+.icon-btn:hover{border-color:var(--ink)}
+.icon-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-btn[hidden]{display:none}
+
+/* Scène : un panneau par outil */
+.stage{position:fixed;inset:63px 0 46px 0;display:grid}
+.panel{display:none;min-height:0;padding:clamp(14px,3vw,40px) clamp(16px,4vw,56px);overflow:auto}
+.panel.is-active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.panel-title{position:absolute;top:84px;left:clamp(16px,4vw,56px);display:flex;gap:18px;align-items:center;transition:opacity .35s}
+.panel-title .index{font:700 26px var(--display);letter-spacing:-.08em;color:var(--accent)}
+
+/* Ligne d'infos du bas */
+.infobar{position:fixed;inset:auto clamp(16px,4vw,56px) 0 clamp(16px,4vw,56px);height:46px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid currentColor;opacity:.72;font:500 11px var(--mono);letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;overflow:hidden;transition:opacity .35s}
+.infobar span+span::before{content:'•';margin-right:12px;opacity:.6}
+.infobar .group{display:flex;gap:12px;overflow:hidden}
+
+/* Masquage automatique après 3 s d'inactivité */
+body.is-idle{cursor:none}
+body.is-idle .topbar{opacity:0;transform:translateY(-100%);pointer-events:none}
+body.is-idle .panel-title,body.is-idle .tool-controls{opacity:0;pointer-events:none}
+body.is-idle .infobar{opacity:.35}
+
+/* Boutons « éditoriaux » */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);background:transparent;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.12em;cursor:pointer;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.btn.warn{border-color:var(--accent-2);color:var(--accent-2)}
+.btn.warn:hover{background:var(--accent-2);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default;background:transparent;color:inherit}
+.tool-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(18px,4vh,40px);transition:opacity .35s}
+
+/* Dialogues (réglages, aide) */
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:min(720px,94vw);width:100%;max-height:88vh;box-shadow:0 9px 18px #0000001f,0 28px 55px #00000024}
+dialog::backdrop{background:#0b0f14a6;backdrop-filter:blur(3px)}
+.sheet{position:relative;padding:34px clamp(20px,4vw,44px) 30px;overflow:auto;max-height:88vh}
+.sheet::before{content:'';position:absolute;right:0;top:0;width:28%;height:7px;background:var(--accent)}
+.sheet-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid currentColor;padding-bottom:12px;margin-bottom:22px}
+.sheet-head h2{font:700 clamp(36px,6vw,56px)/.9 var(--display);letter-spacing:-.085em;margin:0}
+.field{display:grid;gap:8px;margin:0 0 20px;border:0;padding:0}
+.field>legend,.field>label{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.16em;padding:0;margin-bottom:8px}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.choice span{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:1px solid var(--line);font-size:14px}
+.choice input:checked+span{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.choice input:focus-visible+span{outline:3px solid var(--accent-2);outline-offset:2px}
+.swatch{width:16px;height:16px;border:1px solid #0003;display:inline-block}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.input{min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--surface);min-width:0}
+input[type="range"]{accent-color:var(--accent);width:min(320px,100%)}
+.switch{display:inline-flex;gap:10px;align-items:center;cursor:pointer}
+.switch input{accent-color:var(--accent);width:18px;height:18px}
+.sheet-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:12px;border-top:1px solid var(--line);font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.sheet-foot a{text-decoration:none;opacity:.75}.sheet-foot a:hover{opacity:1;color:var(--accent)}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0}
+.keys dt{font:500 13px var(--mono)}
+.keys kbd{display:inline-block;min-width:28px;padding:3px 8px;border:1px solid var(--ink);text-align:center;font:500 12px var(--mono)}
+.keys dd{margin:0;align-self:center}
+.zone-list{max-height:200px;overflow:auto;border:1px solid var(--line);margin-top:6px}
+.zone-list button{display:flex;justify-content:space-between;width:100%;padding:8px 12px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;cursor:pointer;font-size:14px}
+.zone-list button:hover,.zone-list button[aria-selected="true"]{background:var(--surface);color:var(--accent)}
+.zone-list small{font:500 11px var(--mono);opacity:.7}
+.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+
+/* Bandeau du son et écran de sonnerie */
+.banner{position:fixed;z-index:120;left:50%;bottom:62px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;padding:12px 18px;background:var(--accent-2);color:#1e252b;font:500 13px var(--mono);letter-spacing:.06em;box-shadow:0 10px 30px #0004;cursor:pointer;border:0}
+.banner[hidden]{display:none}
+.ringing{position:fixed;inset:0;z-index:150;display:grid;place-items:center;align-content:center;gap:22px;background:var(--accent);color:var(--accent-ink);text-align:center;padding:24px}
+.ringing[hidden]{display:none}
+.ringing h2{font:700 clamp(70px,16vw,220px)/.85 var(--display);letter-spacing:-.09em;margin:0}
+.ringing p{font:500 14px var(--mono);letter-spacing:.16em;text-transform:uppercase;margin:0}
+.ringing .row{justify-content:center}
+.ringing .btn{border-color:var(--accent-ink);color:var(--accent-ink)}
+.ringing .btn:hover{background:var(--accent-ink);color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.ringing h2{animation:pulse 1s ease-in-out infinite}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+
+@media (max-width:760px){
+  .topbar{height:56px;gap:10px}
+  .brand{font-size:15px}
+  .tabs a{font-size:11px}
+  .stage{inset:56px 0 42px 0}
+  .panel-title{display:none}
+  .infobar{height:42px;font-size:10px}
+  .infobar .optional{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
