@@ -38,7 +38,7 @@ function advance(endedAt) {
   const n = nextPhase(st.phase, st.cycle, cfg());
   const next = store.set({ phase: n.phase, cycle: n.cycle, duration: n.minutes * 60000, accumulated: 0, startedAt: endedAt, running: true });
   if (remaining(next, Date.now()) > 0) schedule(next, Date.now());
-  render();
+  drawButtons(); render();
 }
 
 function toggle() {
@@ -66,7 +66,7 @@ function skip() {
   scheduled?.stop(); scheduled = null;
   const next = store.set({ phase: n.phase, cycle: n.cycle, duration: n.minutes * 60000, accumulated: 0, startedAt: st.running ? Date.now() : null });
   if (next.running) schedule(next, Date.now());
-  render();
+  drawButtons(); render();
 }
 
 function drawButtons() {

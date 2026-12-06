@@ -39,7 +39,7 @@ function render(now = Date.now()) {
 
 function drawButtons() {
   const st = store.get();
-  const fresh = !st.running && st.accumulated === 0;
+  const fresh = !st.running && (st.accumulated === 0 || st.done);
   btnStart.textContent = st.running ? 'Pause' : fresh ? 'Démarrer' : 'Reprendre';
   btnReset.disabled = fresh && !st.done;
   for (const i of inputs) i.disabled = !fresh;

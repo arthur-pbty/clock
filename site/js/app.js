@@ -7,7 +7,7 @@ import * as wake from './wakelock.js';
 import * as sound from './sound.js';
 import { TOOLS } from './tools.js';
 import { zonePicker } from './zones.js';
-import { restTitle } from './ui.js';
+import { restTitle, isRinging, stopRinging } from './ui.js';
 
 const $ = (sel) => document.querySelector(sel);
 const TABS = ['horloge', 'chrono', 'minuteur', 'reveil', 'pomodoro', 'monde'];
@@ -214,6 +214,13 @@ function onKey(e) {
   if (e.target.closest?.('input, select, textarea, [contenteditable]')) return;
   if (document.querySelector('dialog[open]')) return;
   const key = e.key;
+  // Une sonnerie en cours : Espace ou Échap l'arrête, rien d'autre ne passe.
+  if (isRinging()) {
+    if (key === ' ' || key === 'Escape') { e.preventDefault(); stopRinging(); }
+    return;
+  }
+  // Espace ou Entrée sur un bouton ou un lien : on laisse le navigateur l'activer.
+  if ((key === ' ' || key === 'Enter') && e.target.closest?.('button, a, summary')) return;
   const tool = tools.get(currentTab());
   if (tool?.onKey && tool.onKey(key === ' ' ? 'Space' : key.toLowerCase())) { e.preventDefault(); return; }
   switch (key.toLowerCase()) {
