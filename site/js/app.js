@@ -259,6 +259,7 @@ function start() {
   addEventListener('keydown', unlock);
 
   $('#btn-settings').addEventListener('click', openSettings);
+  $('.vers-mes-sites')?.addEventListener('click', (e) => { e.preventDefault(); $('#dialog-mes-sites').showModal(); });
   $('#btn-full').addEventListener('click', toggleFullscreen);
   if (wake.isSupported()) {
     const btn = $('#btn-wake');

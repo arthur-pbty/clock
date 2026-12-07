@@ -298,6 +298,9 @@ def main() -> None:
     sitemap += ''.join(f'  <url><loc>{escape(BASE_URL + path)}</loc></url>\n' for path in ('/', '/mentions-legales', '/confidentialite'))
     sitemap += '</urlset>\n'
     (DIST / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
+    from check_mes_sites import verifier
+    erreurs_mes_sites=verifier(str(DIST/'index.html'))
+    if erreurs_mes_sites:raise SystemExit('\n'.join(erreurs_mes_sites))
     precompress()
     for page in DIST.glob('*.html'):
         gz = DIST / (page.name + '.gz')

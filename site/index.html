@@ -33,7 +33,7 @@
 <a class="skip-link" href="#scene">Aller à l'horloge</a>
 
 <header class="topbar" id="topbar">
-  <a class="brand" href="#horloge">Clock<b>.</b></a>
+  <span class="brand-ligne"><a class="brand" href="https://arthurp.fr">Arthur <b>Puechberty.</b></a><a class="brand-outil" href="#horloge">/ Clock</a></span>
   <nav class="tabs" aria-label="Outils">
     <a href="#horloge" data-tab-link="horloge">Horloge</a>
     <a href="#chrono" data-tab-link="chrono">Chrono</a>
@@ -43,6 +43,7 @@
     <a href="#monde" data-tab-link="monde">Monde</a>
   </nav>
   <div class="actions">
+    <a class="vers-mes-sites" href="#mes-sites"><span class="vms-tous">Tous </span>mes sites</a>
     <button class="icon-btn" type="button" id="btn-wake" aria-pressed="false" title="Garder l'écran allumé" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
       <span class="sr-only">Garder l'écran allumé</span>
@@ -127,6 +128,26 @@
     </div>
     <div class="sheet-foot"><button class="btn" type="button" id="btn-help">Raccourcis clavier</button><span><a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="https://arthurp.fr">arthurp.fr</a></span></div>
   </form>
+</dialog>
+
+<dialog id="dialog-mes-sites" aria-labelledby="mes-sites-titre">
+<form method="dialog" class="mes-sites-fermer"><button class="icon-btn" value="close" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Fermer</span></button></form>
+<section class="mes-sites" id="mes-sites" aria-labelledby="mes-sites-titre">
+<div class="mes-sites-tete">
+<span class="kicker">A/P — mes sites</span>
+<h2 id="mes-sites-titre">Mes sites<span class="point">.</span></h2>
+<p class="mes-sites-serif">tout ce que j'ai construit, au même endroit.</p>
+</div>
+<ol class="mes-sites-liste">
+<li><a href="https://arthurp.fr"><span class="n">01</span><b>Le hub</b><span>Le point de départ vers tout le reste.</span></a></li>
+<li><a href="https://portfolio.arthurp.fr"><span class="n">02</span><b>Portfolio</b><span>Qui je suis : la voile et l'informatique.</span></a></li>
+<li><a href="https://regates.arthurp.fr"><span class="n">03</span><b>Régates</b><span>Tous mes résultats de voile depuis 2018.</span></a></li>
+<li><a href="https://homelab.arthurp.fr"><span class="n">04</span><b>Homelab</b><span>Le serveur que j'ai monté chez moi, en direct.</span></a></li>
+<li><a href="https://links.arthurp.fr"><span class="n">05</span><b>Liens</b><span>Tous mes réseaux sur une page.</span></a></li>
+<li><a href="https://contact.arthurp.fr"><span class="n">06</span><b>Contact</b><span>M'écrire, pour un projet ou un partenariat.</span></a></li>
+<li><span aria-current="page"><span class="n">07</span><b>Clock</b><span>Horloge, minuteur et réveil dans le navigateur.</span><em>vous êtes ici</em></span></li>
+</ol>
+</section>
 </dialog>
 
 <dialog id="help" aria-labelledby="help-title">
