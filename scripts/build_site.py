@@ -295,7 +295,11 @@ def main() -> None:
     (DIST / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /errors/\nDisallow: /healthz\nSitemap: ' + BASE_URL + '/sitemap.xml\n', encoding='utf-8')
     from xml.sax.saxutils import escape
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sitemap += ''.join(f'  <url><loc>{escape(BASE_URL + path)}</loc></url>\n' for path in ('/', '/mentions-legales', '/confidentialite'))
+    # lastmod : date de dernière modification du fichier source de la page (Bing s'en sert pour savoir quoi revisiter)
+    import datetime
+    def lastmod(source):
+        return datetime.datetime.fromtimestamp((SITE / source).stat().st_mtime, datetime.timezone.utc).strftime('%Y-%m-%d')
+    sitemap += ''.join(f'  <url><loc>{escape(BASE_URL + path)}</loc><lastmod>{lastmod(source)}</lastmod></url>\n' for path, source in (('/', 'index.html'), ('/mentions-legales', 'mentions-legales.html'), ('/confidentialite', 'confidentialite.html')))
     sitemap += '</urlset>\n'
     (DIST / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
     precompress()

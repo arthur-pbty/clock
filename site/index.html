@@ -28,6 +28,7 @@
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <script type="module" src="__JS_DIR__/app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Clock","url":"__SITE_URL__/","description":"Horloge plein écran au style éditorial, avec chrono, minuteur, réveils, pomodoro et horloges du monde. Sans suivi, utilisable hors connexion.","applicationCategory":"UtilitiesApplication","operatingSystem":"Tous (navigateur web)","inLanguage":"fr-FR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Arthur Puechberty","url":"https://portfolio.arthurp.fr"}}</script>
 </head>
 <body data-tab="horloge" data-face="numerique">
 <a class="skip-link" href="#scene">Aller à l'horloge</a>
@@ -60,27 +61,28 @@
 
 <main class="stage" id="scene" tabindex="-1">
   <section class="panel" data-tab-panel="horloge" aria-label="Horloge">
+    <h1 class="sr-only">Clock : horloge plein écran, chrono, minuteur, réveils, pomodoro et horloges du monde</h1>
     <div class="face-host" id="face"></div>
     <p class="clock-date" id="clock-date"></p>
   </section>
   <section class="panel" data-tab-panel="chrono" aria-labelledby="t-chrono">
-    <div class="panel-title"><span class="index">02</span><h1 class="kicker" id="t-chrono">Chrono</h1></div>
+    <div class="panel-title"><span class="index">02</span><h2 class="kicker" id="t-chrono">Chrono</h2></div>
     <div class="tool" id="tool-chrono"></div>
   </section>
   <section class="panel" data-tab-panel="minuteur" aria-labelledby="t-minuteur">
-    <div class="panel-title"><span class="index">03</span><h1 class="kicker" id="t-minuteur">Minuteur</h1></div>
+    <div class="panel-title"><span class="index">03</span><h2 class="kicker" id="t-minuteur">Minuteur</h2></div>
     <div class="tool" id="tool-minuteur"></div>
   </section>
   <section class="panel" data-tab-panel="reveil" aria-labelledby="t-reveil">
-    <div class="panel-title"><span class="index">04</span><h1 class="kicker" id="t-reveil">Réveils</h1></div>
+    <div class="panel-title"><span class="index">04</span><h2 class="kicker" id="t-reveil">Réveils</h2></div>
     <div class="tool" id="tool-reveil"></div>
   </section>
   <section class="panel" data-tab-panel="pomodoro" aria-labelledby="t-pomodoro">
-    <div class="panel-title"><span class="index">05</span><h1 class="kicker" id="t-pomodoro">Pomodoro</h1></div>
+    <div class="panel-title"><span class="index">05</span><h2 class="kicker" id="t-pomodoro">Pomodoro</h2></div>
     <div class="tool" id="tool-pomodoro"></div>
   </section>
   <section class="panel" data-tab-panel="monde" aria-labelledby="t-monde">
-    <div class="panel-title"><span class="index">06</span><h1 class="kicker" id="t-monde">Horloges du monde</h1></div>
+    <div class="panel-title"><span class="index">06</span><h2 class="kicker" id="t-monde">Horloges du monde</h2></div>
     <div class="tool" id="tool-monde"></div>
   </section>
 </main>
