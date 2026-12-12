@@ -1,3 +1,4 @@
+import { LANG } from './i18n.js';
 // Liste de fuseaux horaires filtrable (réglages et horloges du monde).
 
 function normalize(text) {
@@ -23,8 +24,17 @@ const NAMES = {
 };
 const ALIASES = { 'Asia/Calcutta': 'Kolkata Inde', 'Asia/Kolkata': 'Inde', 'Europe/Kiev': 'Kyiv Ukraine', 'Asia/Saigon': 'Ho Chi Minh Vietnam', 'Asia/Katmandu': 'Kathmandu Nepal' };
 
-export const cityName = (tz) => NAMES[tz] || tz.split('/').pop().replace(/_/g, ' ');
-const haystack = (z) => normalize(`${z} ${NAMES[z] || ''} ${ALIASES[z] || ''}`);
+// Noms anglais quand ils diffèrent du français (page /en/)
+const NAMES_EN = {
+  'Europe/London': 'London', 'Europe/Brussels': 'Brussels', 'Europe/Lisbon': 'Lisbon', 'Europe/Moscow': 'Moscow',
+  'Europe/Athens': 'Athens', 'Europe/Vienna': 'Vienna', 'Europe/Warsaw': 'Warsaw', 'Europe/Copenhagen': 'Copenhagen',
+  'America/Montreal': 'Montreal', 'America/Mexico_City': 'Mexico City', 'Asia/Singapore': 'Singapore', 'Asia/Dubai': 'Dubai',
+  'Asia/Kolkata': 'Kolkata', 'Asia/Calcutta': 'Kolkata', 'Asia/Seoul': 'Seoul', 'Asia/Saigon': 'Ho Chi Minh City',
+  'Asia/Ho_Chi_Minh': 'Ho Chi Minh City', 'Asia/Katmandu': 'Kathmandu', 'Asia/Kathmandu': 'Kathmandu',
+  'Asia/Jerusalem': 'Jerusalem', 'Africa/Cairo': 'Cairo', 'Indian/Reunion': 'Réunion', 'Pacific/Noumea': 'Nouméa',
+};
+export const cityName = (tz) => (LANG === 'en' && NAMES_EN[tz]) || NAMES[tz] || tz.split('/').pop().replace(/_/g, ' ');
+const haystack = (z) => normalize(`${z} ${NAMES[z] || ''} ${NAMES_EN[z] || ''} ${ALIASES[z] || ''}`);
 
 let allZones = null;
 function zones() {

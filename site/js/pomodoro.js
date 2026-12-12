@@ -4,8 +4,9 @@ import { getSettings, update } from './settings.js';
 import { play, ensureAudible } from './sound.js';
 import { el, setText, persisted, restTitle } from './ui.js';
 import { nextPhase } from './pomodoro-core.js';
+import { t } from './i18n.js';
 
-const LABELS = { travail: 'Travail', pause: 'Pause', 'pause-longue': 'Pause longue' };
+const LABELS = { travail: t('Travail'), pause: t('Pause'), 'pause-longue': t('Pause longue') };
 const R = 90;
 const CIRC = 2 * Math.PI * R;
 
@@ -19,7 +20,7 @@ function render(now = Date.now()) {
   const left = remaining(st, now);
   setText(display, formatDuration(Math.ceil(left / 1000) * 1000));
   setText(phaseLabel, LABELS[st.phase]);
-  setText(cycleLabel, `Cycle ${st.cycle} · ${((st.cycle - 1) % cfg().every) + 1} sur ${cfg().every}`);
+  setText(cycleLabel, t('Cycle {n} · {i} sur {e}', { n: st.cycle, i: ((st.cycle - 1) % cfg().every) + 1, e: cfg().every }));
   arc.style.strokeDashoffset = String(CIRC * (left / st.duration));
   document.body.dataset.pomodoro = st.phase;
   if (st.running) document.title = `${st.phase === 'travail' ? '🍅' : '☕'} ${formatDuration(Math.ceil(left / 1000) * 1000)} — Clock`;
@@ -71,7 +72,7 @@ function skip() {
 
 function drawButtons() {
   const st = store.get();
-  btnStart.textContent = st.running ? 'Pause' : st.accumulated ? 'Reprendre' : 'Démarrer';
+  btnStart.textContent = t(st.running ? 'Pause' : st.accumulated ? 'Reprendre' : 'Démarrer');
 }
 
 export default {
@@ -98,10 +99,10 @@ export default {
     root.append(
       el('div', { class: 'ring-wrap' }, svg, el('div', { class: 'ring-center' }, phaseLabel, display, cycleLabel)),
       el('div', { class: 'tool-controls' }, btnStart,
-        el('button', { class: 'btn', type: 'button', onclick: skip }, 'Phase suivante'),
-        el('button', { class: 'btn', type: 'button', onclick: reset }, 'Remise à zéro')),
-      el('details', { class: 'pomo-settings' }, el('summary', { class: 'kicker' }, 'Durées'),
-        el('div', { class: 'row' }, num('work', 'Travail (min)', 180), num('short', 'Pause (min)', 60), num('long', 'Pause longue (min)', 120), num('every', 'Pause longue tous les', 12))),
+        el('button', { class: 'btn', type: 'button', onclick: skip }, t('Phase suivante')),
+        el('button', { class: 'btn', type: 'button', onclick: reset }, t('Remise à zéro'))),
+      el('details', { class: 'pomo-settings' }, el('summary', { class: 'kicker' }, t('Durées')),
+        el('div', { class: 'row' }, num('work', t('Travail (min)'), 180), num('short', t('Pause (min)'), 60), num('long', t('Pause longue (min)'), 120), num('every', t('Pause longue tous les'), 12))),
     );
     const st = store.get();
     if (st.running && remaining(st, Date.now()) > 0) schedule(st, Date.now());

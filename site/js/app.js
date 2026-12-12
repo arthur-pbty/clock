@@ -1,4 +1,5 @@
 // Démarrage de l'appli : onglets, horloge, réglages, masquage auto, plein écran, raccourcis.
+import './langhint.js';
 import { getSettings, update, THEMES, FACES, FACE_NAMES } from './settings.js';
 import { timeParts, isoWeek, dayOfYear, zoneOffsetMinutes } from './time.js';
 import { sunTimes } from './sun.js';
@@ -8,6 +9,7 @@ import * as sound from './sound.js';
 import { TOOLS } from './tools.js';
 import { zonePicker } from './zones.js';
 import { restTitle, isRinging, stopRinging } from './ui.js';
+import { t, LOCALE } from './i18n.js';
 
 const $ = (sel) => document.querySelector(sel);
 const TABS = ['horloge', 'chrono', 'minuteur', 'reveil', 'pomodoro', 'monde'];
@@ -58,7 +60,7 @@ function showTab(tab = currentTab()) {
 const dateFmt = new Map();
 function longDate(date, timeZone) {
   const key = timeZone || '';
-  if (!dateFmt.has(key)) dateFmt.set(key, new Intl.DateTimeFormat('fr-FR', { timeZone: timeZone || undefined, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+  if (!dateFmt.has(key)) dateFmt.set(key, new Intl.DateTimeFormat(LOCALE, { timeZone: timeZone || undefined, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
   return dateFmt.get(key).format(date);
 }
 
@@ -77,13 +79,13 @@ const hm = (date, timeZone) => {
 };
 
 function renderInfo(now, parts) {
-  const items = [`Semaine ${isoWeek(parts)}`, `Jour ${dayOfYear(parts)}`];
+  const items = [t('Semaine {n}', { n: isoWeek(parts) }), t('Jour {n}', { n: dayOfYear(parts) })];
   if (settings.location) {
     const sun = sunTimes(now, settings.location.lat, settings.location.lon);
     if (sun.rise) items.push(`☀ ${hm(sun.rise, settings.timeZone)} → ${hm(sun.set, settings.timeZone)}`);
-    else items.push(sun.polar === 'jour' ? '☀ Jour polaire' : '☾ Nuit polaire');
+    else items.push(t(sun.polar === 'jour' ? '☀ Jour polaire' : '☾ Nuit polaire'));
   }
-  $('#info-left').replaceChildren(...items.map((t) => Object.assign(document.createElement('span'), { textContent: t })));
+  $('#info-left').replaceChildren(...items.map((text) => Object.assign(document.createElement('span'), { textContent: text })));
   $('#info-zone').textContent = zoneLabel(settings.timeZone);
 }
 
@@ -97,7 +99,7 @@ function renderClock(nowMs) {
     lastMinute = parts.m;
     $('#clock-date').textContent = longDate(now, settings.timeZone);
     renderInfo(now, parts);
-    $('#live').textContent = `Il est ${parts.h} h ${String(parts.m).padStart(2, '0')}`;
+    $('#live').textContent = t('Il est {h} h {m}', { h: parts.h, m: String(parts.m).padStart(2, '0') });
   }
 }
 
@@ -152,16 +154,16 @@ function choice(name, value, label, checked, extra) {
 
 function buildSettings() {
   const themeBox = $('#set-theme');
-  themeBox.replaceChildren(...THEMES.map((t) => {
+  themeBox.replaceChildren(...THEMES.map((theme) => {
     const sw = document.createElement('span');
     sw.className = 'swatch';
-    sw.dataset.theme = t.id;
+    sw.dataset.theme = theme.id;
     sw.style.background = 'var(--bg)';
     sw.style.borderColor = 'var(--accent)';
     sw.style.boxShadow = 'inset -6px 0 0 var(--accent)';
-    return choice('theme', t.id, t.name, settings.theme === t.id, sw);
+    return choice('theme', theme.id, t(theme.name), settings.theme === theme.id, sw);
   }));
-  $('#set-face').replaceChildren(...FACES.map((f) => choice('face', f, FACE_NAMES[f], settings.face === f)));
+  $('#set-face').replaceChildren(...FACES.map((f) => choice('face', f, t(FACE_NAMES[f]), settings.face === f)));
   themeBox.addEventListener('change', (e) => { settings = update({ theme: e.target.value }); });
   $('#set-face').addEventListener('change', (e) => { settings = update({ face: e.target.value }); });
   for (const [id, key] of [['#set-hour12', 'hour12'], ['#set-seconds', 'seconds'], ['#set-sound', 'sound']]) {
@@ -171,15 +173,15 @@ function buildSettings() {
   zonePicker($('#set-zone'), $('#set-zone-list'), (z) => { settings = update({ timeZone: z }); syncSettingsForm(); });
   $('#set-zone-local').addEventListener('click', () => { settings = update({ timeZone: null }); syncSettingsForm(); });
   $('#set-location').addEventListener('click', () => {
-    if (!navigator.geolocation) { $('#set-location-state').textContent = "La géolocalisation n'est pas disponible ici."; return; }
-    $('#set-location-state').textContent = 'Recherche de la position…';
+    if (!navigator.geolocation) { $('#set-location-state').textContent = t("La géolocalisation n'est pas disponible ici."); return; }
+    $('#set-location-state').textContent = t('Recherche de la position…');
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const round = (v) => Math.round(v * 10) / 10;
         settings = update({ location: { lat: round(pos.coords.latitude), lon: round(pos.coords.longitude) } });
         syncSettingsForm();
       },
-      () => { $('#set-location-state').textContent = 'Position refusée ou indisponible : le lever et le coucher du soleil restent masqués.'; },
+      () => { $('#set-location-state').textContent = t('Position refusée ou indisponible : le lever et le coucher du soleil restent masqués.'); },
       { maximumAge: 3600000, timeout: 15000 },
     );
   });
@@ -196,11 +198,11 @@ function syncSettingsForm() {
   $('#set-sound').checked = settings.sound;
   $('#set-size').value = String(settings.size);
   $('#set-zone-current').textContent = settings.timeZone
-    ? `Fuseau choisi : ${settings.timeZone}`
-    : `Fuseau de l'appareil : ${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+    ? t('Fuseau choisi : {z}', { z: settings.timeZone })
+    : t("Fuseau de l'appareil : {z}", { z: Intl.DateTimeFormat().resolvedOptions().timeZone });
   $('#set-location-state').textContent = settings.location
-    ? `Position enregistrée : ${settings.location.lat}°, ${settings.location.lon}° (arrondie, jamais envoyée).`
-    : "La position reste dans ce navigateur, arrondie à 10 km, et n'est jamais envoyée.";
+    ? t('Position enregistrée : {lat}°, {lon}° (arrondie, jamais envoyée).', { lat: settings.location.lat, lon: settings.location.lon })
+    : t("La position reste dans ce navigateur, arrondie à 10 km, et n'est jamais envoyée.");
 }
 
 function openSettings() {

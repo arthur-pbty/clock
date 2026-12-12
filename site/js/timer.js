@@ -4,6 +4,7 @@ import { elapsed, remaining, formatDuration } from './time.js';
 import { getSettings } from './settings.js';
 import { play, ensureAudible } from './sound.js';
 import { el, setText, persisted, ring, restTitle } from './ui.js';
+import { t } from './i18n.js';
 
 const store = persisted('clock:timer', { running: false, startedAt: null, accumulated: 0, duration: 300000, done: false });
 
@@ -40,7 +41,7 @@ function render(now = Date.now()) {
 function drawButtons() {
   const st = store.get();
   const fresh = !st.running && (st.accumulated === 0 || st.done);
-  btnStart.textContent = st.running ? 'Pause' : fresh ? 'Démarrer' : 'Reprendre';
+  btnStart.textContent = t(st.running ? 'Pause' : fresh ? 'Démarrer' : 'Reprendre');
   btnReset.disabled = fresh && !st.done;
   for (const i of inputs) i.disabled = !fresh;
   document.body.classList.toggle('timer-running', st.running);
@@ -83,7 +84,7 @@ function finish() {
   drawButtons();
   const sound = scheduled || play('alarme', { repeat: Infinity });
   scheduled = null;
-  ring({ kind: 'Minuteur', title: '00:00', label: `${formatDuration(st.duration)} écoulées`, sound, onStop: restTitle });
+  ring({ kind: t('Minuteur'), title: '00:00', label: t('{d} écoulées', { d: formatDuration(st.duration) }), sound, onStop: restTitle });
 }
 
 function setPreset(secs) {
@@ -99,10 +100,10 @@ export default {
     display = el('div', { class: 'big-time', role: 'timer' });
     bar = el('span', { class: 'fill' });
     const mk = (label, max) => el('input', { class: 'input num', type: 'number', min: 0, max, inputmode: 'numeric', 'aria-label': label });
-    inputs = [mk('Heures', 99), mk('Minutes', 59), mk('Secondes', 59)];
+    inputs = [mk(t('Heures'), 99), mk(t('Minutes'), 59), mk(t('Secondes'), 59)];
     for (const i of inputs) i.addEventListener('change', () => { store.set({ duration: readInputs(), accumulated: 0, done: false }); render(); });
     btnStart = el('button', { class: 'btn primary', type: 'button', onclick: toggle });
-    btnReset = el('button', { class: 'btn', type: 'button', onclick: reset }, 'Remise à zéro');
+    btnReset = el('button', { class: 'btn', type: 'button', onclick: reset }, t('Remise à zéro'));
     presetsBox = el('div', { class: 'presets' });
     root.append(
       display,

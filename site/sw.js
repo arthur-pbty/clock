@@ -33,5 +33,5 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(fetch(request).then((res) => {
     if (res.ok && request.mode === 'navigate') { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(url.pathname, copy)); }
     return res;
-  }).catch(() => caches.match(request, { ignoreSearch: true }).then((hit) => hit || caches.match(url.pathname)).then((hit) => hit || (request.mode === 'navigate' ? caches.match('/') : Response.error()))));
+  }).catch(() => caches.match(request, { ignoreSearch: true }).then((hit) => hit || caches.match(url.pathname)).then((hit) => hit || (request.mode === 'navigate' ? caches.match(url.pathname.startsWith('/en/') ? '/en/' : '/') : Response.error()))));
 });

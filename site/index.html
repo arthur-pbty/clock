@@ -18,8 +18,12 @@
 <link rel="stylesheet" href="__CSS_FACES__"/>
 <link rel="stylesheet" href="__CSS_TOOLS__"/>
 <link rel="canonical" href="__CANONICAL_URL__"/>
+<link rel="alternate" hreflang="fr" href="__SITE_URL__/"/>
+<link rel="alternate" hreflang="en" href="__SITE_URL__/en/"/>
+<link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="fr_FR"/>
+<meta property="og:locale:alternate" content="en_GB"/>
 <meta property="og:title" content="Clock — l'heure, en grand"/>
 <meta property="og:description" content="Horloge plein écran, chrono, minuteur, réveils, pomodoro et horloges du monde."/>
 <meta property="og:url" content="__CANONICAL_URL__"/>
@@ -44,6 +48,7 @@
     <a href="#monde" data-tab-link="monde">Monde</a>
   </nav>
   <div class="actions">
+    <a class="icon-btn lang-btn" href="/en/" hreflang="en" lang="en" title="Read this page in English">EN</a>
     <button class="icon-btn" type="button" id="btn-wake" aria-pressed="false" title="Garder l'écran allumé" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
       <span class="sr-only">Garder l'écran allumé</span>
@@ -157,5 +162,7 @@
     <p class="kicker">Partager → Sur l'écran d'accueil</p>
   </form>
 </dialog>
+
+<aside class="lang-hint" data-lang-hint="en" hidden lang="en"><p>This page is also available in English.</p><a href="/en/" hreflang="en">Read in English</a><button type="button" aria-label="Close">×</button></aside>
 </body>
 </html>

@@ -115,3 +115,12 @@ input[type="range"]{accent-color:var(--accent);width:min(320px,100%)}
   .infobar .optional{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Langues : bouton EN/FR de la barre et bandeau de suggestion (affiché par langhint.js) */
+.lang-btn{width:auto;padding:0 10px;font:500 12px var(--mono);letter-spacing:.08em;text-decoration:none;color:inherit}
+.lang-hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:14px;max-width:calc(100% - 24px);background:#1e252b;color:#f8f7f2;padding:10px 10px 10px 18px;box-shadow:0 14px 34px #15223340;font:14px var(--sans)}
+.lang-hint[hidden]{display:none}
+.lang-hint p{margin:0;flex:1}
+.lang-hint a{color:#e7ec7b;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.lang-hint button{background:none;border:0;color:inherit;font-size:22px;line-height:1;padding:2px 8px;cursor:pointer}
+@media (max-width:760px){.lang-hint{bottom:10px;width:calc(100% - 20px);font-size:13px;gap:10px}}
+@media print{.lang-hint{display:none!important}}

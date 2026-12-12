@@ -1,6 +1,7 @@
 // Les six types d'horloge. Chacun ne réécrit le DOM que lorsque la valeur change.
 import { formatClock, progress, toBinary } from './time.js';
 import { timeInWords } from './words.js';
+import { t, LANG } from './i18n.js';
 
 const h = (tag, attrs = {}, ...children) => {
   const el = document.createElement(tag);
@@ -121,8 +122,9 @@ function words(root) {
   return {
     render(p, st) {
       const sentence = timeInWords(p.h, p.m);
-      setText(lead, 'Il est ');
-      setText(word, sentence.slice('Il est '.length));
+      const prefix = LANG === 'en' ? "It's " : 'Il est ';
+      setText(lead, prefix);
+      setText(word, sentence.slice(prefix.length));
       setText(exact, formatClock(p, { ...st, seconds: false }).main + (st.hour12 ? ' ' + formatClock(p, st).suffix : ''));
     },
   };
@@ -132,7 +134,7 @@ function bars(root) {
   const rows = ['day', 'week', 'month', 'year'].map((k) => {
     const fill = h('span', { class: 'fill' });
     const pct = h('span', { class: 'pct' });
-    const label = { day: 'Jour', week: 'Semaine', month: 'Mois', year: 'Année' }[k];
+    const label = t({ day: 'Jour', week: 'Semaine', month: 'Mois', year: 'Année' }[k]);
     return { k, fill, pct, el: h('div', { class: 'bar-row' }, h('span', { class: 'label kicker' }, label), h('span', { class: 'track' }, fill), pct) };
   });
   const time = h('div', { class: 'bars-time' });
@@ -154,7 +156,7 @@ function binary(root) {
   const cols = ['h', 'm', 's'].map((k) => {
     const dots = Array.from({ length: 6 }, (_, i) => h('span', { class: 'dot', title: String(2 ** (5 - i)) }));
     const value = h('span', { class: 'value' });
-    const el = h('div', { class: `bin-col bin-${k}` }, h('span', { class: 'label kicker' }, { h: 'Heures', m: 'Minutes', s: 'Secondes' }[k]), h('div', { class: 'dots' }, ...dots), value);
+    const el = h('div', { class: `bin-col bin-${k}` }, h('span', { class: 'label kicker' }, t({ h: 'Heures', m: 'Minutes', s: 'Secondes' }[k])), h('div', { class: 'dots' }, ...dots), value);
     return { k, dots, value, el };
   });
   root.append(h('div', { class: 'face face-binaire' }, ...cols.map((c) => c.el)));

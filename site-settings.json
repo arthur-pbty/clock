@@ -7,6 +7,17 @@
     "d2": "et tous les outils du temps",
     "foot": "HORLOGE  •  CHRONO  •  MINUTEUR  •  RÉVEIL  •  POMODORO",
     "code1": "$ date +%H:%M:%S",
-    "code2": "rust / js / sans suivi"
+    "code2": "rust / js / sans suivi",
+    "title": "L'heure, en grand."
+  },
+  "card_en": {
+    "kicker": "CLOCK  /  ARTHUR PUECHBERTY",
+    "title": "The time, big.",
+    "badge": "CLOCK  +  5 TOOLS  +  11 THEMES",
+    "d1": "A full-screen clock",
+    "d2": "and every time tool you need",
+    "foot": "CLOCK  •  STOPWATCH  •  TIMER  •  ALARM  •  POMODORO",
+    "code1": "$ date +%H:%M:%S",
+    "code2": "rust / js / no tracking"
   }
 }

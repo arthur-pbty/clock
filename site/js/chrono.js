@@ -1,6 +1,7 @@
 // Chrono avec tours. Le temps est toujours recalculé depuis l'horodatage de départ.
 import { elapsed, formatDuration } from './time.js';
 import { el, setText, persisted } from './ui.js';
+import { t } from './i18n.js';
 
 const store = persisted('clock:chrono', { running: false, startedAt: null, accumulated: 0, laps: [] });
 
@@ -14,7 +15,7 @@ function render(now = Date.now()) {
 function drawButtons() {
   const st = store.get();
   const fresh = !st.running && st.accumulated === 0;
-  btnStart.textContent = st.running ? 'Pause' : fresh ? 'Démarrer' : 'Reprendre';
+  btnStart.textContent = t(st.running ? 'Pause' : fresh ? 'Démarrer' : 'Reprendre');
   btnStart.classList.toggle('primary', !st.running);
   btnLap.disabled = !st.running;
   btnReset.disabled = fresh;
@@ -58,11 +59,11 @@ export default {
   mount(root) {
     display = el('div', { class: 'big-time', role: 'timer', 'aria-live': 'off' });
     btnStart = el('button', { class: 'btn primary', type: 'button', onclick: toggle });
-    btnLap = el('button', { class: 'btn', type: 'button', onclick: lap }, 'Tour');
-    btnReset = el('button', { class: 'btn', type: 'button', onclick: reset }, 'Remise à zéro');
+    btnLap = el('button', { class: 'btn', type: 'button', onclick: lap }, t('Tour'));
+    btnReset = el('button', { class: 'btn', type: 'button', onclick: reset }, t('Remise à zéro'));
     lapsBody = el('tbody');
     lapsTable = el('table', { class: 'laps' },
-      el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Tour'), el('th', { scope: 'col' }, 'Temps'), el('th', { scope: 'col' }, 'Total'))),
+      el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, t('Tour')), el('th', { scope: 'col' }, t('Temps')), el('th', { scope: 'col' }, t('Total')))),
       lapsBody);
     root.append(display, el('div', { class: 'tool-controls' }, btnStart, btnLap, btnReset), lapsTable);
     drawButtons(); drawLaps(); render();

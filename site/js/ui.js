@@ -1,9 +1,10 @@
 // Petits outils partagés par les onglets : création d'éléments, état persistant, écran de sonnerie.
 import { play } from './sound.js';
+import { t } from './i18n.js';
 
 const TITLES = {
-  horloge: "Clock — l'heure, en grand", chrono: 'Chrono — Clock', minuteur: 'Minuteur — Clock',
-  reveil: 'Réveils — Clock', pomodoro: 'Pomodoro — Clock', monde: 'Horloges du monde — Clock',
+  horloge: t("Clock — l'heure, en grand"), chrono: 'Chrono — Clock', minuteur: t('Minuteur — Clock'),
+  reveil: t('Réveils — Clock'), pomodoro: 'Pomodoro — Clock', monde: t('Horloges du monde — Clock'),
 };
 
 /** Titre d'onglet par défaut de l'outil affiché. */

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="portfolio">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#2447d8"/>
+<meta name="description" content="A full-screen clock with an editorial look, plus a stopwatch, timer, alarms, pomodoro and world clocks. No tracking, works offline."/>
+<title>Clock — the time, big and bold</title>
+<link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+<link rel="apple-touch-icon" href="/icons/icon-192.png"/>
+<link rel="manifest" href="/manifest-en.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin=""/>
+<link rel="stylesheet" href="__CSS_BASE__"/>
+<link rel="stylesheet" href="__CSS_THEMES__"/>
+<link rel="stylesheet" href="__CSS_FACES__"/>
+<link rel="stylesheet" href="__CSS_TOOLS__"/>
+<link rel="canonical" href="__CANONICAL_URL__"/>
+<link rel="alternate" hreflang="fr" href="__SITE_URL__/"/>
+<link rel="alternate" hreflang="en" href="__SITE_URL__/en/"/>
+<link rel="alternate" hreflang="x-default" href="__SITE_URL__/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="en_GB"/>
+<meta property="og:locale:alternate" content="fr_FR"/>
+<meta property="og:title" content="Clock — the time, big and bold"/>
+<meta property="og:description" content="Full-screen clock, stopwatch, timer, alarms, pomodoro and world clocks."/>
+<meta property="og:url" content="__CANONICAL_URL__"/>
+<meta property="og:image" content="__OG_IMAGE_URL__"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="module" src="__JS_DIR__/app.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Clock","url":"__SITE_URL__/en/","description":"A full-screen clock with an editorial look, plus a stopwatch, timer, alarms, pomodoro and world clocks. No tracking, works offline.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","inLanguage":"en-GB","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Arthur Puechberty","url":"https://portfolio.arthurp.fr/en/"}}</script>
+</head>
+<body data-tab="horloge" data-face="numerique">
+<a class="skip-link" href="#scene">Skip to the clock</a>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#horloge">Clock<b>.</b></a>
+  <nav class="tabs" aria-label="Tools">
+    <a href="#horloge" data-tab-link="horloge">Clock</a>
+    <a href="#chrono" data-tab-link="chrono">Stopwatch</a>
+    <a href="#minuteur" data-tab-link="minuteur">Timer</a>
+    <a href="#reveil" data-tab-link="reveil">Alarm</a>
+    <a href="#pomodoro" data-tab-link="pomodoro">Pomodoro</a>
+    <a href="#monde" data-tab-link="monde">World</a>
+  </nav>
+  <div class="actions">
+    <a class="icon-btn lang-btn" href="/" hreflang="fr" lang="fr" title="Lire cette page en français">FR</a>
+    <button class="icon-btn" type="button" id="btn-wake" aria-pressed="false" title="Keep the screen on" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>
+      <span class="sr-only">Keep the screen on</span>
+    </button>
+    <button class="icon-btn" type="button" id="btn-full" title="Full screen (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <span class="sr-only">Full screen</span>
+    </button>
+    <button class="icon-btn" type="button" id="btn-settings" title="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      <span class="sr-only">Settings</span>
+    </button>
+  </div>
+</header>
+
+<main class="stage" id="scene" tabindex="-1">
+  <section class="panel" data-tab-panel="horloge" aria-label="Clock">
+    <h1 class="sr-only">Clock: full-screen clock, stopwatch, timer, alarms, pomodoro and world clocks</h1>
+    <div class="face-host" id="face"></div>
+    <p class="clock-date" id="clock-date"></p>
+  </section>
+  <section class="panel" data-tab-panel="chrono" aria-labelledby="t-chrono">
+    <div class="panel-title"><span class="index">02</span><h2 class="kicker" id="t-chrono">Stopwatch</h2></div>
+    <div class="tool" id="tool-chrono"></div>
+  </section>
+  <section class="panel" data-tab-panel="minuteur" aria-labelledby="t-minuteur">
+    <div class="panel-title"><span class="index">03</span><h2 class="kicker" id="t-minuteur">Timer</h2></div>
+    <div class="tool" id="tool-minuteur"></div>
+  </section>
+  <section class="panel" data-tab-panel="reveil" aria-labelledby="t-reveil">
+    <div class="panel-title"><span class="index">04</span><h2 class="kicker" id="t-reveil">Alarms</h2></div>
+    <div class="tool" id="tool-reveil"></div>
+  </section>
+  <section class="panel" data-tab-panel="pomodoro" aria-labelledby="t-pomodoro">
+    <div class="panel-title"><span class="index">05</span><h2 class="kicker" id="t-pomodoro">Pomodoro</h2></div>
+    <div class="tool" id="tool-pomodoro"></div>
+  </section>
+  <section class="panel" data-tab-panel="monde" aria-labelledby="t-monde">
+    <div class="panel-title"><span class="index">06</span><h2 class="kicker" id="t-monde">World clocks</h2></div>
+    <div class="tool" id="tool-monde"></div>
+  </section>
+</main>
+
+<footer class="infobar" id="infobar">
+  <div class="group" id="info-left"></div>
+  <div class="group optional" id="info-right"><span id="info-zone"></span></div>
+</footer>
+
+<p class="sr-only" id="live" aria-live="polite"></p>
+<button class="banner" type="button" id="sound-banner" hidden>🔈 Tap to turn the sound on</button>
+
+<div class="ringing" id="ringing" role="alertdialog" aria-labelledby="ringing-title" aria-describedby="ringing-label" hidden>
+  <p class="kicker" id="ringing-kind">Alarm</p>
+  <h2 id="ringing-title">07:00</h2>
+  <p id="ringing-label"></p>
+  <div class="row">
+    <button class="btn" type="button" id="ringing-snooze">Snooze 9 min</button>
+    <button class="btn" type="button" id="ringing-stop">Stop</button>
+  </div>
+</div>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <form class="sheet" method="dialog" id="settings-form">
+    <div class="sheet-head"><h2 id="settings-title">Settings</h2><button class="icon-btn" value="close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Close</span></button></div>
+    <fieldset class="field"><legend>Theme</legend><div class="choices" id="set-theme"></div></fieldset>
+    <fieldset class="field"><legend>Clock</legend><div class="choices" id="set-face"></div></fieldset>
+    <fieldset class="field"><legend>Display</legend>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="set-hour12"/> 12-hour format (AM/PM)</label>
+        <label class="switch"><input type="checkbox" id="set-seconds"/> Seconds</label>
+        <label class="switch"><input type="checkbox" id="set-sound"/> Sound</label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="set-size">Digit size</label><input type="range" id="set-size" min="0.6" max="1.6" step="0.05"/></div>
+    <div class="field"><label for="set-zone">Time zone</label>
+      <div class="row"><input class="input" id="set-zone" type="search" placeholder="Search for a city or a time zone…" autocomplete="off"/><button class="btn" type="button" id="set-zone-local">Device time zone</button></div>
+      <div class="zone-list" id="set-zone-list" role="listbox" aria-label="Time zones"></div>
+      <p class="hint" id="set-zone-current"></p>
+    </div>
+    <div class="field"><label for="set-location">Sunrise and sunset</label>
+      <div class="row"><button class="btn" type="button" id="set-location">Use my position</button><button class="btn" type="button" id="set-location-clear">Forget my position</button></div>
+      <p class="hint" id="set-location-state">Your position stays in this browser, rounded to 10 km, and is never sent.</p>
+    </div>
+    <div class="sheet-foot"><button class="btn" type="button" id="btn-help">Keyboard shortcuts</button><span><a href="/en/legal-notice">Legal notice</a> · <a href="/en/privacy">Privacy</a> · <a href="https://arthurp.fr/en/">arthurp.fr</a></span></div>
+  </form>
+</dialog>
+
+<dialog id="help" aria-labelledby="help-title">
+  <form class="sheet" method="dialog">
+    <div class="sheet-head"><h2 id="help-title">Shortcuts</h2><button class="icon-btn" value="close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Close</span></button></div>
+    <dl class="keys">
+      <dt><kbd>F</kbd></dt><dd>Full screen</dd>
+      <dt><kbd>Space</kbd></dt><dd>Start or stop the tool on screen</dd>
+      <dt><kbd>L</kbd></dt><dd>New lap (stopwatch)</dd>
+      <dt><kbd>N</kbd></dt><dd>Next phase (pomodoro)</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Stop a ringing alarm (or <kbd>Space</kbd>)</dd>
+      <dt><kbd>R</kbd></dt><dd>Reset</dd>
+      <dt><kbd>T</kbd></dt><dd>Next theme</dd>
+      <dt><kbd>C</kbd></dt><dd>Next clock style</dd>
+      <dt><kbd>1</kbd>–<kbd>6</kbd></dt><dd>Clock, stopwatch, timer, alarm, pomodoro, world</dd>
+      <dt><kbd>S</kbd></dt><dd>Settings</dd>
+      <dt><kbd>?</kbd></dt><dd>This help</dd>
+    </dl>
+  </form>
+</dialog>
+
+<dialog id="ios-help" aria-labelledby="ios-title">
+  <form class="sheet" method="dialog">
+    <div class="sheet-head"><h2 id="ios-title">Full screen</h2><button class="icon-btn" value="close" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="sr-only">Close</span></button></div>
+    <p>Safari on iPhone cannot show a page in full screen. Add Clock to your Home Screen: it will then open without an address bar, like an app.</p>
+    <p class="kicker">Share → Add to Home Screen</p>
+  </form>
+</dialog>
+
+<aside class="lang-hint" data-lang-hint="fr" hidden lang="fr"><p>Cette page existe aussi en français.</p><a href="/" hreflang="fr">Lire en français</a><button type="button" aria-label="Fermer">×</button></aside>
+</body>
+</html>

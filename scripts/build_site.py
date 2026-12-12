@@ -38,7 +38,17 @@ url_parts = urlparse(BASE_URL)
 if url_parts.scheme != 'https' or not url_parts.netloc or url_parts.path not in ('', '/') or url_parts.query or url_parts.fragment:
     raise SystemExit('SITE_URL doit être une URL HTTPS absolue, ex. https://arthurp.fr')
 SOCIAL_IMAGE = BASE_URL + '/og/card.jpg'
+SOCIAL_IMAGE_EN = BASE_URL + '/og/card-en.jpg'
 CARD = SETTINGS['card']
+CARD_EN = SETTINGS['card_en']
+
+# Pages publiques : fichier source (dans site/) -> URL propre. Les pages anglaises sont sous /en/.
+URLS = {
+    'index.html': '/', 'mentions-legales.html': '/mentions-legales', 'confidentialite.html': '/confidentialite',
+    'en/index.html': '/en/', 'en/legal-notice.html': '/en/legal-notice', 'en/privacy.html': '/en/privacy',
+}
+# Paires (français, anglais) pour le sitemap et le contrôle de parité.
+PAIRS = (('/', '/en/'), ('/mentions-legales', '/en/legal-notice'), ('/confidentialite', '/en/privacy'))
 
 
 def font(size: int, bold: bool = False, kind: str = 'sans'):
@@ -97,9 +107,9 @@ def generate_icons() -> None:
     fav.save(DIST / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
 
 
-def generate_social_card() -> None:
+def generate_social_card(CARD: dict, filename: str) -> None:
     """Image d'aperçu 1200×630 au style du portfolio, sans service externe."""
-    output = DIST / 'og' / 'card.jpg'
+    output = DIST / 'og' / filename
     output.parent.mkdir(parents=True, exist_ok=True)
     if Image is None:
         raise SystemExit('Pillow est nécessaire pour générer og/card.jpg. Exécute pip install -r requirements-build.txt')
@@ -117,7 +127,7 @@ def generate_social_card() -> None:
     d.text(k(58, 56), CARD['kicker'], font=font(17 * scale, kind='mono'), fill=BLUE)
     d.line(k(58, 94, 689, 94), fill=BLUE, width=2 * scale)
     d.text(k(50, 112), 'CLOCK.', font=font(130 * scale, True, 'display'), fill=INK)
-    d.text(k(58, 268), "L'heure, en grand.", font=font(56 * scale, True, 'display'), fill=BLUE)
+    d.text(k(58, 268), CARD['title'], font=font(56 * scale, True, 'display'), fill=BLUE)
     d.rounded_rectangle(k(55, 358, 690, 415), radius=2 * scale, fill=YELLOW)
     d.text(k(72, 373), CARD['badge'], font=font(22 * scale, kind='mono'), fill=INK)
     d.text(k(58, 459), CARD['d1'], font=font(23 * scale), fill='#233044')
@@ -128,10 +138,10 @@ def generate_social_card() -> None:
 
 
 def improve_html_metadata(html_text: str, page: str) -> str:
-    path={'index.html':'/','mentions-legales.html':'/mentions-legales','confidentialite.html':'/confidentialite'}[page]
+    path=URLS[page]
     replacements={
         '__CANONICAL_URL__':BASE_URL+path,
-        '__OG_IMAGE_URL__':SOCIAL_IMAGE,
+        '__OG_IMAGE_URL__':SOCIAL_IMAGE_EN if page.startswith('en/') else SOCIAL_IMAGE,
         '__SITE_URL__':BASE_URL,
     }
     for placeholder,replacement in replacements.items():
@@ -231,7 +241,7 @@ def precompress() -> None:
     print(f'{count} assets précompressés (gzip' + (', Brotli' if brotli else '') + ')')
 
 
-PAGES = ('index.html', 'mentions-legales.html', 'confidentialite.html')
+PAGES = tuple(URLS)
 CSS_FILES = {'__CSS_BASE__': 'base.css', '__CSS_THEMES__': 'themes.css', '__CSS_FACES__': 'faces.css',
              '__CSS_TOOLS__': 'tools.css', '__CSS_LEGAL__': 'legal.css', '__CSS_ERROR__': 'error.css'}
 
@@ -252,6 +262,10 @@ def build_js() -> str:
     return folder
 
 
+def URLS_FILE(url: str) -> str:
+    return next(src for src, u in URLS.items() if u == url)
+
+
 def main() -> None:
     if DIST.exists(): shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
@@ -266,25 +280,29 @@ def main() -> None:
     js_dir = build_js()
     assets['__JS_DIR__'] = '/' + js_dir
     build_id = hashlib.sha256(''.join(sorted(assets.values())).encode()).hexdigest()[:12]
-    generate_social_card()
+    generate_social_card(CARD, 'card.jpg')
+    generate_social_card(CARD_EN, 'card-en.jpg')
     shutil.copytree(SITE / 'fonts', DIST / 'fonts', dirs_exist_ok=True)
     generate_icons()
     shutil.copy2(SITE / 'manifest.webmanifest', DIST / 'manifest.webmanifest')
+    shutil.copy2(SITE / 'manifest-en.webmanifest', DIST / 'manifest-en.webmanifest')
     for filename in PAGES:
         source = SITE / filename
         if not source.exists(): continue
         txt = source.read_text(encoding='utf-8')
         for placeholder, replacement in assets.items(): txt = txt.replace(placeholder, replacement)
         txt = improve_html_metadata(txt, filename)
+        (DIST / filename).parent.mkdir(parents=True, exist_ok=True)
         (DIST / filename).write_text(minimize_html(txt), encoding='utf-8')
-    errors = DIST / 'errors'; errors.mkdir(parents=True, exist_ok=True)
-    for code in (403, 404, 405, 500, 503):
-        txt = (SITE / 'errors' / f'{code}.html').read_text(encoding='utf-8')
-        txt = txt.replace('/__ERROR_CSS__', '__CSS_ERROR__')
-        for placeholder, replacement in assets.items(): txt = txt.replace(placeholder, replacement)
-        (errors / f'{code}.html').write_text(minimize_html(txt), encoding='utf-8')
+    for lang in ('', 'en'):
+        errors = DIST / 'errors' / lang; errors.mkdir(parents=True, exist_ok=True)
+        for code in (403, 404, 405, 500, 503):
+            txt = (SITE / 'errors' / lang / f'{code}.html').read_text(encoding='utf-8')
+            txt = txt.replace('/__ERROR_CSS__', '__CSS_ERROR__')
+            for placeholder, replacement in assets.items(): txt = txt.replace(placeholder, replacement)
+            (errors / f'{code}.html').write_text(minimize_html(txt), encoding='utf-8')
     # Service worker : URL fixe, liste de préchargement et identifiant de version injectés.
-    precache = ['/', '/mentions-legales', '/confidentialite', '/manifest.webmanifest', '/favicon.ico']
+    precache = list(URLS.values()) + ['/manifest.webmanifest', '/manifest-en.webmanifest', '/favicon.ico']
     for file in sorted(DIST.rglob('*')):
         rel = file.relative_to(DIST).as_posix()
         if file.is_file() and (rel.startswith('assets/') or rel.startswith('fonts/') or rel.startswith('icons/')) and not rel.endswith('.txt'):
@@ -294,16 +312,31 @@ def main() -> None:
     (DIST / 'sw.js').write_text(sw, encoding='utf-8')
     (DIST / 'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /errors/\nDisallow: /healthz\nSitemap: ' + BASE_URL + '/sitemap.xml\n', encoding='utf-8')
     from xml.sax.saxutils import escape
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     # lastmod : date de dernière modification du fichier source de la page (Bing s'en sert pour savoir quoi revisiter)
     import datetime
     def lastmod(source):
         return datetime.datetime.fromtimestamp((SITE / source).stat().st_mtime, datetime.timezone.utc).strftime('%Y-%m-%d')
-    sitemap += ''.join(f'  <url><loc>{escape(BASE_URL + path)}</loc><lastmod>{lastmod(source)}</lastmod></url>\n' for path, source in (('/', 'index.html'), ('/mentions-legales', 'mentions-legales.html'), ('/confidentialite', 'confidentialite.html')))
+    source_of = {url: src for src, url in URLS.items()}
+    for fr, en in PAIRS:
+        alternates = (f'<xhtml:link rel="alternate" hreflang="fr" href="{escape(BASE_URL + fr)}"/>'
+                      f'<xhtml:link rel="alternate" hreflang="en" href="{escape(BASE_URL + en)}"/>'
+                      f'<xhtml:link rel="alternate" hreflang="x-default" href="{escape(BASE_URL + fr)}"/>')
+        for path in (fr, en):
+            sitemap += f'  <url><loc>{escape(BASE_URL + path)}</loc><lastmod>{lastmod(source_of[path])}</lastmod>{alternates}</url>\n'
     sitemap += '</urlset>\n'
     (DIST / 'sitemap.xml').write_text(sitemap, encoding='utf-8')
+    # Les deux langues gardent les mêmes liens : la génération échoue sinon.
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from check_langues import verifier_parite
+    erreurs = []
+    for fr, en in PAIRS:
+        erreurs += verifier_parite(DIST / URLS_FILE(fr), DIST / URLS_FILE(en))
+    if erreurs:
+        raise SystemExit('Versions française et anglaise différentes :\n- ' + '\n- '.join(erreurs))
     precompress()
-    for page in DIST.glob('*.html'):
+    for page in [*DIST.glob('*.html'), *DIST.glob('en/*.html')]:
         gz = DIST / (page.name + '.gz')
         print(f'{page.name}: {page.stat().st_size:,} B' + (f' ; gzip {gz.stat().st_size:,} B' if gz.exists() else ''))
     print(f'Build {build_id} ; canonical {BASE_URL}')
