@@ -33,7 +33,7 @@ const EN = {
   'Coucher de soleil': 'Sunset', 'Lavande': 'Lavender', 'Neige': 'Snow',
   'Numérique': 'Digital', 'À aiguilles': 'Analogue', 'À volets': 'Flip', 'En mots': 'In words', 'Barres': 'Bars', 'Binaire': 'Binary',
   // Titres d'onglet
-  "Clock — l'heure, en grand": 'Clock — the time, big and bold', 'Minuteur — Clock': 'Timer — Clock',
+  "Horloge en ligne plein écran, chrono et minuteur — Clock": 'Online clock, full screen, with stopwatch and timer — Clock', 'Minuteur — Clock': 'Timer — Clock',
   'Réveils — Clock': 'Alarms — Clock', 'Horloges du monde — Clock': 'World clocks — Clock',
   // Barre d'informations et réglages
   '☀ Jour polaire': '☀ Polar day', '☾ Nuit polaire': '☾ Polar night', 'Il est {h} h {m}': 'It is {h}:{m}',

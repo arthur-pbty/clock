@@ -3,7 +3,7 @@ import { play } from './sound.js';
 import { t } from './i18n.js';
 
 const TITLES = {
-  horloge: t("Clock — l'heure, en grand"), chrono: 'Chrono — Clock', minuteur: t('Minuteur — Clock'),
+  horloge: t("Horloge en ligne plein écran, chrono et minuteur — Clock"), chrono: 'Chrono — Clock', minuteur: t('Minuteur — Clock'),
   reveil: t('Réveils — Clock'), pomodoro: 'Pomodoro — Clock', monde: t('Horloges du monde — Clock'),
 };
 
