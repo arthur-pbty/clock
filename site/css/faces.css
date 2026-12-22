@@ -1,6 +1,6 @@
 /* Les six types d'horloge. Taille : var(--size) (réglage, de 0.6 à 1.6). */
 .face-host{display:grid;place-items:center;width:100%}
-.clock-date{margin:clamp(10px,2.4vh,26px) 0 0;font:500 clamp(11px,1.15vw,15px) var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.75;text-align:center}
+.clock-date{margin:clamp(10px,2.4vh,26px) 0 0;font:500 clamp(12px,1.15vw,15px) var(--mono);letter-spacing:.2em;text-transform:uppercase;opacity:.75;text-align:center}
 [data-face="mots"] .clock-date,[data-face="barres"] .clock-date{display:none}
 
 /* Numérique */

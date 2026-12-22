@@ -9,7 +9,7 @@ body.is-idle .presets,body.is-idle .pomo-settings,body.is-idle .world-add{opacit
 /* Chrono */
 .laps{margin-top:clamp(16px,3vh,32px);border-collapse:collapse;font:500 14px var(--mono);font-variant-numeric:tabular-nums;min-width:min(420px,90vw)}
 .laps[hidden]{display:none}
-.laps th{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.16em;text-align:right;padding:6px 14px;border-bottom:1px solid currentColor}
+.laps th{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.16em;text-align:right;padding:6px 14px;border-bottom:1px solid currentColor}
 .laps th:first-child,.laps td:first-child{text-align:left}
 .laps td{padding:7px 14px;text-align:right;border-bottom:1px solid var(--line)}
 .laps tr.best td{color:var(--accent)}
@@ -50,7 +50,7 @@ body[data-pomodoro="pause"] .phase,body[data-pomodoro="pause-longue"] .phase{col
 .pomo-settings{margin-top:18px;transition:opacity .35s}
 .pomo-settings summary{cursor:pointer;text-align:center}
 .pomo-settings .row{margin-top:12px;justify-content:center}
-.mini{display:grid;gap:4px;font:500 11px var(--mono);letter-spacing:.08em}
+.mini{display:grid;gap:4px;font:500 12px var(--mono);letter-spacing:.08em}
 
 /* Monde */
 .world{list-style:none;padding:0;margin:0;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
@@ -60,7 +60,7 @@ body[data-pomodoro="pause"] .phase,body[data-pomodoro="pause-longue"] .phase{col
 .w-card.dragging{opacity:.4}
 .w-head{display:flex;justify-content:space-between;align-items:center}
 .w-time{font:var(--digits-weight) clamp(40px,5vw,60px)/1 var(--digits);letter-spacing:var(--digits-track);font-variant-numeric:tabular-nums}
-.w-zone{font:500 11px var(--mono);opacity:.55}
+.w-zone{font:500 12px var(--mono);opacity:.55}
 .world-add{position:relative;width:min(420px,92vw);margin-top:20px;transition:opacity .35s}
 .world-add .input{width:100%}
 .world-add .zone-list{position:absolute;left:0;right:0;bottom:100%;background:var(--bg);margin:0 0 6px}
