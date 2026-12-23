@@ -146,7 +146,7 @@ function bars(root) {
       for (const r of rows) {
         const v = pr[r.k];
         r.fill.style.transform = `scaleX(${v})`;
-        setText(r.pct, `${(v * 100).toFixed(r.k === 'day' ? 2 : 1).replace('.', ',')} %`);
+        setText(r.pct, `${(v * 100).toFixed(r.k === 'day' ? 2 : 1).replace('.', ',')}\u00a0%`);
       }
     },
   };

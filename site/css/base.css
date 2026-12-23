@@ -1,5 +1,9 @@
 /* Mise en page commune : style « feuille » du portfolio. */
-:root{--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--display:'Space Grotesk','Arial Narrow',Arial,sans-serif;--size:1}
+:root{--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--display:'Space Grotesk','Arial Narrow',Arial,sans-serif;--size:1;
+  /* hauteurs de l'en-tête et du pied, marge des côtés, place prise par l'encoche et la barre d'état */
+  --vh:1vh;--haut:63px;--bas:46px;--cote:clamp(16px,4vw,56px);--sh:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sg:env(safe-area-inset-left,0px);--sd:env(safe-area-inset-right,0px)}
+/* Téléphones : la hauteur visible, barre d'adresse déduite */
+@supports (height:1dvh){:root{--vh:1dvh}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -17,7 +21,7 @@ a{color:inherit}
 body::before{content:'';position:fixed;right:0;top:0;width:20%;height:7px;background:var(--accent);z-index:90}
 
 /* Barre du haut */
-.topbar{position:fixed;inset:0 0 auto 0;z-index:80;height:63px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 clamp(16px,4vw,56px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);transition:opacity .35s,transform .35s}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:80;height:calc(var(--haut) + var(--sh));display:flex;align-items:center;justify-content:space-between;gap:18px;padding:var(--sh) max(var(--cote),var(--sd)) 0 max(var(--cote),var(--sg));border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);transition:opacity .35s,transform .35s}
 .brand{font:700 18px var(--display);text-transform:uppercase;letter-spacing:-.045em;text-decoration:none;white-space:nowrap}
 .brand b{color:var(--accent)}
 .tabs{display:flex;gap:clamp(8px,1.8vw,26px);overflow-x:auto;scrollbar-width:none}
@@ -32,14 +36,17 @@ body::before{content:'';position:fixed;right:0;top:0;width:20%;height:7px;backgr
 .icon-btn[hidden]{display:none}
 
 /* Scène : un panneau par outil */
-.stage{position:fixed;inset:63px 0 46px 0;display:grid}
-.panel{display:none;min-height:0;padding:clamp(14px,3vw,40px) clamp(16px,4vw,56px);overflow:auto}
-.panel.is-active{display:flex;flex-direction:column;align-items:center;justify-content:center}
-.panel-title{position:absolute;top:84px;left:clamp(16px,4vw,56px);display:flex;gap:18px;align-items:center;transition:opacity .35s}
+.stage{position:fixed;inset:calc(var(--haut) + var(--sh)) var(--sd) calc(var(--bas) + var(--sb)) var(--sg);display:grid}
+.panel{display:none;min-width:0;min-height:0;padding:clamp(14px,3vw,40px) var(--cote);overflow:auto}
+.panel.is-active{display:flex;flex-direction:column;align-items:center}
+/* Centré tant que ça tient ; sinon le contenu part du haut et défile (« justify-content:center » rendrait le haut inaccessible) */
+.panel.is-active::before,.panel.is-active::after{content:'';margin:auto}
+.panel:has(>.panel-title){padding-top:76px}
+.panel-title{position:absolute;top:28px;left:var(--cote);display:flex;gap:18px;align-items:center;transition:opacity .35s}
 .panel-title .index{font:700 26px var(--display);letter-spacing:-.08em;color:var(--accent)}
 
 /* Ligne d'infos du bas */
-.infobar{position:fixed;inset:auto clamp(16px,4vw,56px) 0 clamp(16px,4vw,56px);height:46px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid currentColor;opacity:.72;font:500 12px var(--mono);letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;overflow:hidden;transition:opacity .35s}
+.infobar{position:fixed;inset:auto max(var(--cote),var(--sd)) 0 max(var(--cote),var(--sg));height:calc(var(--bas) + var(--sb));padding-bottom:var(--sb);display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid currentColor;opacity:.72;font:500 12px var(--mono);letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;overflow:hidden;transition:opacity .35s}
 .infobar span+span::before{content:'•';margin-right:12px;opacity:.6}
 .infobar .group{display:flex;gap:12px;overflow:hidden}
 
@@ -57,12 +64,12 @@ body.is-idle .infobar{opacity:.35}
 .btn.warn{border-color:var(--accent-2);color:var(--accent-2)}
 .btn.warn:hover{background:var(--accent-2);color:var(--bg)}
 .btn:disabled{opacity:.35;cursor:default;background:transparent;color:inherit}
-.tool-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(18px,4vh,40px);transition:opacity .35s}
+.tool-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(18px,var(--vh) * 4,40px);transition:opacity .35s}
 
 /* Dialogues (réglages, aide) */
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:min(720px,94vw);width:100%;max-height:88vh;box-shadow:0 9px 18px #0000001f,0 28px 55px #00000024}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:min(720px,94vw);width:100%;max-height:calc(var(--vh) * 88);box-shadow:0 9px 18px #0000001f,0 28px 55px #00000024}
 dialog::backdrop{background:#0b0f14a6;backdrop-filter:blur(3px)}
-.sheet{position:relative;padding:34px clamp(20px,4vw,44px) 30px;overflow:auto;max-height:88vh}
+.sheet{position:relative;padding:34px clamp(20px,4vw,44px) 30px;overflow:auto;max-height:calc(var(--vh) * 88)}
 .sheet::before{content:'';position:absolute;right:0;top:0;width:28%;height:7px;background:var(--accent)}
 .sheet-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid currentColor;padding-bottom:12px;margin-bottom:22px}
 .sheet-head h2{font:700 clamp(36px,6vw,56px)/.9 var(--display);letter-spacing:-.085em;margin:0}
@@ -77,7 +84,7 @@ dialog::backdrop{background:#0b0f14a6;backdrop-filter:blur(3px)}
 .swatch{width:16px;height:16px;border:1px solid #0003;display:inline-block}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .input{min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--surface);min-width:0}
-input[type="range"]{accent-color:var(--accent);width:min(320px,100%)}
+input[type="range"]{accent-color:var(--accent);width:min(320px,100%);height:28px}
 .switch{display:inline-flex;gap:10px;align-items:center;cursor:pointer}
 .switch input{accent-color:var(--accent);width:18px;height:18px}
 .my-sites-title{display:block;margin-bottom:8px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
@@ -96,7 +103,7 @@ input[type="range"]{accent-color:var(--accent);width:min(320px,100%)}
 .hint{font-size:13px;color:var(--muted);margin:4px 0 0}
 
 /* Bandeau du son et écran de sonnerie */
-.banner{position:fixed;z-index:120;left:50%;bottom:62px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;padding:12px 18px;background:var(--accent-2);color:#1e252b;font:500 13px var(--mono);letter-spacing:.06em;box-shadow:0 10px 30px #0004;cursor:pointer;border:0}
+.banner{position:fixed;z-index:120;left:50%;bottom:calc(62px + var(--sb));transform:translateX(-50%);display:flex;gap:14px;align-items:center;padding:12px 18px;background:var(--accent-2);color:#1e252b;font:500 13px var(--mono);letter-spacing:.06em;box-shadow:0 10px 30px #0004;cursor:pointer;border:0}
 .banner[hidden]{display:none}
 .ringing{position:fixed;inset:0;z-index:150;display:grid;place-items:center;align-content:center;gap:22px;background:var(--accent);color:var(--accent-ink);text-align:center;padding:24px}
 .ringing[hidden]{display:none}
@@ -109,23 +116,45 @@ input[type="range"]{accent-color:var(--accent);width:min(320px,100%)}
 @keyframes pulse{50%{transform:scale(1.04)}}
 
 @media (max-width:760px){
-  .topbar{height:56px;gap:10px}
+  :root{--haut:56px;--bas:42px}
+  .topbar{gap:10px}
   .brand{font-size:15px}
-  .tabs a{font-size:12px}
-  .stage{inset:56px 0 42px 0}
+  .tabs{gap:8px}
+  .tabs a{letter-spacing:.02em}
+  .panel:has(>.panel-title){padding-top:clamp(14px,3vw,40px)}
   .panel-title{display:none}
-  .infobar{height:42px;font-size:12px}
   .infobar .optional{display:none}
 }
+/* Téléphone tenu debout : les six outils ont leur propre ligne, tous visibles */
+@media (max-width:640px) and (min-height:481px){
+  :root{--haut:96px}
+  .topbar{flex-wrap:wrap;align-content:center;gap:0 10px}
+  .tabs{order:3;width:100%;justify-content:space-between;gap:0}
+  .tabs a{letter-spacing:0}
+}
+@media (max-width:359px) and (min-height:481px){
+  :root{--haut:128px}
+  .tabs{display:grid;grid-template-columns:auto auto auto}
+  .tabs a:nth-child(3n+2){justify-self:center}.tabs a:nth-child(3n){justify-self:end}
+}
+/* Téléphone couché, fenêtre très basse : en-tête et pied réduits, titre d'outil masqué */
+@media (max-height:480px){
+  :root{--haut:50px;--bas:30px}
+  .panel,.panel:has(>.panel-title){padding-block:8px}
+  .panel-title{display:none}
+  .btn{min-height:40px}
+  .tool-controls{margin-top:12px}
+}
+@media (max-width:640px) and (max-height:480px){.topbar .brand{display:none}.tabs a{letter-spacing:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Langues : bouton EN/FR de la barre et bandeau de suggestion (affiché par langhint.js) */
 .lang-btn{width:auto;padding:0 10px;font:500 12px var(--mono);letter-spacing:.08em;text-decoration:none;color:inherit}
-.lang-hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:14px;max-width:calc(100% - 24px);background:#1e252b;color:#f8f7f2;padding:10px 10px 10px 18px;box-shadow:0 14px 34px #15223340;font:14px var(--sans)}
+.lang-hint{position:fixed;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:14px;max-width:calc(100% - 24px);background:#1e252b;color:#f8f7f2;padding:10px 10px 10px 18px;box-shadow:0 14px 34px #15223340;font:14px var(--sans)}
 .lang-hint[hidden]{display:none}
 .lang-hint p{margin:0;flex:1}
 .lang-hint a{color:#e7ec7b;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 .lang-hint button{background:none;border:0;color:inherit;font-size:22px;line-height:1;padding:2px 8px;cursor:pointer}
-@media (max-width:760px){.lang-hint{bottom:10px;width:calc(100% - 20px);font-size:13px;gap:10px}}
+@media (max-width:760px){.lang-hint{bottom:calc(10px + var(--sb));width:calc(100% - 20px);font-size:13px;gap:10px}}
 @media print{.lang-hint{display:none!important}}
 /* Liens faciles à toucher */
 .brand,.my-sites a,.sheet-foot a,.lang-hint a{display:inline-block;padding-block:6px}

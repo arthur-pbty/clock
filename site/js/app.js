@@ -52,6 +52,10 @@ function showTab(tab = currentTab()) {
   for (const link of document.querySelectorAll('[data-tab-link]')) {
     if (link.dataset.tabLink === tab) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   }
+  // Si la barre d'onglets défile (texte agrandi, écran minuscule), l'onglet affiché reste en vue.
+  const bar = $('.tabs');
+  const current = bar.querySelector('[aria-current]');
+  if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft += current.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - current.offsetWidth) / 2;
   restTitle();
   tools.get(tab)?.onShow?.();
 }

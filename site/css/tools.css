@@ -1,13 +1,13 @@
 /* Outils : chrono, minuteur, réveils, pomodoro, monde. */
-.tool{width:min(980px,92vw);display:flex;flex-direction:column;align-items:center;max-height:calc(100vh - 170px);overflow:auto;scrollbar-width:thin;padding:4px}
-.big-time{font-family:var(--digits);font-weight:var(--digits-weight);letter-spacing:var(--digits-track);font-variant-numeric:tabular-nums;font-size:calc(clamp(56px,15vw,240px) * var(--size));line-height:.9;text-shadow:var(--glow);white-space:nowrap}
+.tool{width:min(980px,92vw);display:flex;flex-direction:column;align-items:center;flex:0 1 auto;min-height:0;overflow:auto;scrollbar-width:thin;padding:4px}
+.big-time{font-family:var(--digits);font-weight:var(--digits-weight);letter-spacing:var(--digits-track);font-variant-numeric:tabular-nums;font-size:min(calc(clamp(56px,15vw,240px) * var(--size)),22vw,var(--vh) * 46);line-height:.9;text-shadow:var(--glow);white-space:nowrap}
 .chip{min-height:36px;padding:0 14px;border:1px solid var(--line);background:transparent;font:500 12px var(--mono);letter-spacing:.08em;cursor:pointer}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
 .presets{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;transition:opacity .35s}
 body.is-idle .presets,body.is-idle .pomo-settings,body.is-idle .world-add{opacity:0;pointer-events:none}
 
 /* Chrono */
-.laps{margin-top:clamp(16px,3vh,32px);border-collapse:collapse;font:500 14px var(--mono);font-variant-numeric:tabular-nums;min-width:min(420px,90vw)}
+.laps{margin-top:clamp(16px,var(--vh) * 3,32px);border-collapse:collapse;font:500 14px var(--mono);font-variant-numeric:tabular-nums;min-width:min(420px,90vw)}
 .laps[hidden]{display:none}
 .laps th{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.16em;text-align:right;padding:6px 14px;border-bottom:1px solid currentColor}
 .laps th:first-child,.laps td:first-child{text-align:left}
@@ -16,7 +16,7 @@ body.is-idle .presets,body.is-idle .pomo-settings,body.is-idle .world-add{opacit
 .laps tr.worst td{color:var(--accent-2)}
 
 /* Minuteur */
-.progress{width:min(640px,86vw);height:6px;background:var(--line);margin-top:clamp(14px,3vh,28px);overflow:hidden}
+.progress{width:min(640px,86vw);height:6px;background:var(--line);margin-top:clamp(14px,var(--vh) * 3,28px);overflow:hidden}
 .progress .fill{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform .2s linear}
 .hms{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono)}
 .input.num{width:4.2em;text-align:center;font-variant-numeric:tabular-nums}
@@ -36,19 +36,21 @@ body.is-idle .presets,body.is-idle .pomo-settings,body.is-idle .world-add{opacit
 .icon-btn:hover{border-color:var(--accent-2);color:var(--accent-2)}
 
 /* Pomodoro */
-.ring-wrap{position:relative;width:calc(min(46vh,78vw,500px) * var(--size));aspect-ratio:1;flex:none}
+.ring-wrap{position:relative;width:min(calc(min(var(--vh) * 46,78vw,500px) * var(--size)),84vw,var(--vh) * 62,calc(var(--vh) * 100 - var(--haut) - var(--bas) - 200px));aspect-ratio:1;flex:none;container-type:inline-size}
 .ring{width:100%;height:100%}
 .ring-track{fill:none;stroke:var(--line);stroke-width:6}
 .ring-arc{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .4s}
 body[data-pomodoro="pause"] .ring-arc,body[data-pomodoro="pause-longue"] .ring-arc{stroke:var(--accent-2)}
 .ring-center{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:6px}
-.ring-center .big-time{font-size:calc(clamp(44px,9vh,110px) * var(--size))}
+.ring-center .big-time{font-size:calc(clamp(44px,var(--vh) * 9,110px) * var(--size));font-size:21cqi}
 .ring-center p{margin:0}
+/* Petit anneau : le texte se resserre pour ne pas toucher le trait */
+@container (max-width:240px){.ring-center .kicker{letter-spacing:.02em}}
 .phase{color:var(--accent)}
 body[data-pomodoro="pause"] .phase,body[data-pomodoro="pause-longue"] .phase{color:var(--accent-2)}
 .cycle{opacity:.6}
-.pomo-settings{margin-top:18px;transition:opacity .35s}
-.pomo-settings summary{cursor:pointer;text-align:center}
+.pomo-settings{margin-top:10px;transition:opacity .35s}
+.pomo-settings summary{cursor:pointer;text-align:center;padding:10px}
 .pomo-settings .row{margin-top:12px;justify-content:center}
 .mini{display:grid;gap:4px;font:500 12px var(--mono);letter-spacing:.08em}
 
@@ -65,3 +67,17 @@ body[data-pomodoro="pause"] .phase,body[data-pomodoro="pause-longue"] .phase{col
 .world-add .input{width:100%}
 .world-add .zone-list{position:absolute;left:0;right:0;bottom:100%;background:var(--bg);margin:0 0 6px}
 .zone-list[hidden]{display:none}
+
+@media (max-width:400px){.presets{gap:6px}.presets .chip{padding:0 9px}}
+
+/* Téléphone couché : tout tient sans défiler, le pomodoro passe sur deux colonnes */
+@media (max-height:480px){
+  .big-time{font-size:min(calc(min(15vw,var(--vh) * 25) * var(--size)),22vw,var(--vh) * 40)}
+  .progress{margin-top:12px}.presets{margin-top:10px}
+  .next{margin:12px 0 6px}
+  #tool-pomodoro{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:0 clamp(20px,5vw,48px)}
+  #tool-pomodoro .ring-wrap{grid-row:1/3;width:min(calc(var(--vh) * 56 * var(--size)),40vw,calc(var(--vh) * 100 - var(--haut) - var(--bas) - 30px))}
+  #tool-pomodoro .tool-controls{margin:0;align-self:end;max-width:330px}
+  #tool-pomodoro .pomo-settings{margin-top:0;align-self:start}
+  .ring-center{gap:2px}.ring-center .kicker{letter-spacing:.04em}
+}
